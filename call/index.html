@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="callApp">
+<head>
+    <meta charset="UTF-8">
+    <title>Instant 1-to-1 Video Call</title>
+    <!-- AngularJS (v1.8.2) -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <!-- PeerJS Library for WebRTC -->
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #121214; color: #e1e1e6; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .card { background: #202024; padding: 30px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.3); width: 100%; max-width: 450px; text-align: center; }
+        .call-container { max-width: 900px; width: 95%; }
+        h2 { margin-top: 0; color: #04d361; }
+        input { width: 100%; padding: 12px; background: #121214; border: 2px solid #29292e; border-radius: 6px; color: #fff; font-size: 16px; margin-bottom: 20px; }
+        input:focus { border-color: #04d361; outline: none; }
+        button { width: 100%; padding: 12px; background: #04d361; border: none; border-radius: 6px; color: #0a2f1d; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
+        button:hover { background: #00b34d; }
+        button:disabled { background: #29292e; color: #7c7c8a; cursor: not-allowed; }
+        
+        /* Video Layout */
+        .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+        @media(max-width: 600px) { .video-grid { grid-template-columns: 1fr; } }
+        .video-box { background: #121214; border-radius: 8px; overflow: hidden; position: relative; aspect-ratio: 4/3; border: 2px solid #29292e; }
+        video { width: 100%; height: 100%; object-fit: cover; }
+        .label { position: absolute; bottom: 10px; left: 10px; background: rgba(0,0,0,0.6); padding: 4px 8px; border-radius: 4px; font-size: 12px; }
+        .status-msg { margin: 15px 0; font-style: italic; color: #a8a8b3; }
+        .hangup-btn { background: #f75a68; color: #fff; margin-top: 20px; }
+        .hangup-btn:hover { background: #c74551; }
+    </style>
+</head>
+<body ng-controller="CallController">
+
+    <!-- SCREEN 1: Enter Name & Join -->
+    <div class="card" ng-if="state === 'login'">
+        <h2>Instant Video Call</h2>
+        <p>Enter a unique username to initialize your line.</p>
+        <input type="text" ng-model="username" placeholder="Your Name (e.g., alex123)" ng-disabled="loading">
+        <button ng-click="joinServer()" ng-disabled="!username || loading">
+            {{ loading ? 'Connecting...' : 'Join Call Dashboard' }}
+        </button>
+        <div class="status-msg" ng-if="errorMessage" style="color: #f75a68;">{{ errorMessage }}</div>
+    </div>
+
+    <!-- SCREEN 2: Active Call Dashboard -->
+    <div class="card call-container" ng-if="state === 'dashboard'">
+        <h2>Welcome, {{ username }}!</h2>
+        <p>Your addressable Peer ID is: <strong style="color: #04d361;">{{ username }}</strong></p>
+        
+        <!-- Call Initiation Bar (Only show if not actively in a call) -->
+        <div ng-if="!inCall" style="max-width: 400px; margin: 0 auto;">
+            <input type="text" ng-model="targetPeer" placeholder="Enter remote username to call">
+            <button ng-click="startCall()" ng-disabled="!targetPeer">Place Video Call</button>
+        </div>
+
+        <div class="status-msg">{{ statusMessage }}</div>
+
+        <!-- Video Presentation Area -->
+        <div class="video-grid" ng-show="streamActive || localStream">
+            <!-- Local feed -->
+            <div class="video-box" ng-show="localStream">
+                <video id="localVideo" autoplay playsinline muted></video>
+                <div class="label">You ({{ username }})</div>
+            </div>
+            <!-- Remote feed -->
+            <div class="video-box" ng-show="streamActive">
+                <video id="remoteVideo" autoplay playsinline></video>
+                <div class="label">Remote Peer</div>
+            </div>
+        </div>
+
+        <button class="hangup-btn" ng-if="inCall" ng-click="endCall()">End Call</button>
+    </div>
+
+    <script>
+        angular.module('callApp', [])
+        .controller('CallController', ['$scope', '$window', function($scope, $window) {
+            // UI States: 'login' or 'dashboard'
+            $scope.state = 'login'; 
+            $scope.username = '';
+            $scope.targetPeer = '';
+            $scope.statusMessage = 'Awaiting connection...';
+            $scope.errorMessage = '';
+            $scope.loading = false;
+            $scope.inCall = false;
+            $scope.streamActive = false;
+
+            let peer = null;
+            let currentCall = null;
+            $scope.localStream = null;
+
+            // Step 1: Initialize PeerJS engine with the chosen user ID
+            $scope.joinServer = function() {
+                $scope.loading = true;
+                $scope.errorMessage = '';
+
+                // Clean up string to act safely as an ID element
+                const cleanId = $scope.username.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+                
+                // Creates connection to PeerJS cloud server
+                peer = new Peer(cleanId);
+
+                peer.on('open', function(id) {
+                    $scope.$apply(function() {
+                        $scope.state = 'dashboard';
+                        $scope.statusMessage = 'Ready. Share your ID or enter a remote peer ID to start.';
+                        $scope.loading = false;
+                    });
+                });
+
+                peer.on('error', function(err) {
+                    $scope.$apply(function() {
+                        $scope.loading = false;
+                        if (err.type === 'unavailable-id') {
+                            $scope.errorMessage = 'That name is already taken. Try adding some numbers!';
+                        } else {
+                            $scope.errorMessage = 'Connection error: ' + err.type;
+                        }
+                    });
+                });
+
+                // Step 2: Handle incoming call alerts from remote peers
+                peer.on('call', function(incomingCall) {
+                    $scope.$apply(function() {
+                        $scope.statusMessage = 'Incoming call from remote peer...';
+                    });
+
+                    // Request permissions and grab local media stream
+                    navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+                    .then(function(stream) {
+                        $scope.localStream = stream;
+                        $scope.inCall = true;
+                        currentCall = incomingCall;
+
+                        // Attach local media to view
+                        setTimeout(() => {
+                            document.getElementById('localVideo').srcObject = stream;
+                        }, 100);
+
+                        // Answer the call with our stream instance
+                        incomingCall.answer(stream);
+                        
+                        // Handle receiving their video track
+                        incomingCall.on('stream', function(remoteStream) {
+                            $scope.$apply(function() {
+                                $scope.streamActive = true;
+                                $scope.statusMessage = 'Connected!';
+                            });
+                            setTimeout(() => {
+                                document.getElementById('remoteVideo').srcObject = remoteStream;
+                            }, 100);
+                        });
+                    }).catch(function(err) {
+                        console.error('Failed to get local stream', err);
+                        $scope.$apply(function() {
+                            $scope.statusMessage = 'Failed to access camera/mic.';
+                        });
+                    });
+                });
+            };
+
+            // Step 3: Outbound calling sequence
+            $scope.startCall = function() {
+                const destination = $scope.targetPeer.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+                $scope.statusMessage = 'Requesting camera access and dialing ' + $scope.targetPeer + '...';
+                
+                navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+                .then(function(stream) {
+                    $scope.localStream = stream;
+                    $scope.inCall = true;
+
+                    setTimeout(() => {
+                        document.getElementById('localVideo').srcObject = stream;
+                    }, 100);
+
+                    // Execute the outbound call
+                    currentCall = peer.call(destination, stream);
+                    
+                    currentCall.on('stream', function(remoteStream) {
+                        $scope.$apply(function() {
+                            $scope.streamActive = true;
+                            $scope.statusMessage = 'Connected!';
+                        });
+                        setTimeout(() => {
+                            document.getElementById('remoteVideo').srcObject = remoteStream;
+                        }, 100);
+                    });
+
+                    currentCall.on('close', function() {
+                        $scope.endCall();
+                    });
+
+                }).catch(function(err) {
+                    console.error('Camera access error:', err);
+                    $scope.$apply(function() {
+                        $scope.statusMessage = 'Could not access camera/microphone.';
+                        $scope.inCall = false;
+                    });
+                });
+            };
+
+            // Step 4: Tear down connection and reset variables
+            $scope.endCall = function() {
+                if (currentCall) {
+                    currentCall.close();
+                }
+                
+                // Stop all tracks on our camera feed so the hardware camera light turns off
+                if ($scope.localStream) {
+                    $scope.localStream.getTracks().forEach(track => track.stop());
+                }
+
+                $scope.inCall = false;
+                $scope.streamActive = false;
+                $scope.localStream = null;
+                $scope.statusMessage = 'Call disconnected.';
+                
+                // Clear the DOM targets safely
+                const lv = document.getElementById('localVideo');
+                const rv = document.getElementById('remoteVideo');
+                if(lv) lv.srcObject = null;
+                if(rv) rv.srcObject = null;
+            };
+        }]);
+    </script>
+</body>
+</html>
