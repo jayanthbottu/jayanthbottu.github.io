@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Direct Line</title>
+<title>Direct Line — Group</title>
 <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,45 +21,26 @@
     --red:#e2534a;
     --text:#e9eaec;
     --text-dim:#8b93a1;
-    --radius:14px;
   }
-
   *{ box-sizing:border-box; }
-
   body{
-    margin:0;
-    min-height:100vh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
+    margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
     padding:28px;
-    background:
-      radial-gradient(circle at 50% -10%, #1a1e24 0%, var(--ink) 55%),
-      var(--ink);
-    color:var(--text);
-    font-family:'JetBrains Mono', monospace;
+    background:radial-gradient(circle at 50% -10%, #1a1e24 0%, var(--ink) 55%), var(--ink);
+    color:var(--text); font-family:'JetBrains Mono', monospace;
   }
-
   .console{
-    position:relative;
-    width:100%;
-    max-width:760px;
+    position:relative; width:100%; max-width:520px;
     background:linear-gradient(180deg, var(--panel) 0%, #101318 100%);
-    border:1px solid var(--border);
-    border-radius:20px;
+    border:1px solid var(--border); border-radius:20px;
     padding:36px 34px 30px;
-    box-shadow:
-      0 30px 60px -20px rgba(0,0,0,0.7),
-      inset 0 1px 0 rgba(255,255,255,0.03);
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.03);
+    transition:max-width .25s ease;
   }
+  .console.wide{ max-width:1120px; }
 
-  /* corner rivets */
-  .console::before,.console::after,
-  .rivet-tl,.rivet-tr,.rivet-bl,.rivet-br{
-    content:"";
-    position:absolute;
-    width:7px; height:7px;
-    border-radius:50%;
+  .console::before,.console::after,.rivet-bl,.rivet-br{
+    content:""; position:absolute; width:7px; height:7px; border-radius:50%;
     background:radial-gradient(circle at 35% 30%, #4a4f57, #14161a 70%);
     box-shadow:0 1px 0 rgba(255,255,255,0.06);
   }
@@ -69,285 +50,178 @@
   .rivet-br{ position:absolute; bottom:14px; right:14px; }
 
   .eyebrow{
-    font-size:11px;
-    letter-spacing:0.18em;
-    color:var(--text-dim);
-    text-transform:uppercase;
-    margin:0 0 6px;
-    display:flex;
-    align-items:center;
-    gap:8px;
+    font-size:11px; letter-spacing:0.18em; color:var(--text-dim); text-transform:uppercase;
+    margin:0 0 6px; display:flex; align-items:center; gap:8px;
   }
-  .eyebrow .dot{
-    width:6px; height:6px; border-radius:50%;
-    background:var(--brass);
-    box-shadow:0 0 8px var(--brass);
-  }
+  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--brass); box-shadow:0 0 8px var(--brass); }
 
   h1{
-    font-family:'Oswald', sans-serif;
-    font-weight:600;
-    text-transform:uppercase;
-    letter-spacing:0.06em;
-    font-size:30px;
-    margin:0 0 4px;
-    color:var(--text);
+    font-family:'Oswald', sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:0.06em;
+    font-size:28px; margin:0 0 4px; color:var(--text);
   }
-  .sub{
-    color:var(--text-dim);
-    font-size:12.5px;
-    margin:0 0 26px;
-    line-height:1.5;
-  }
+  .sub{ color:var(--text-dim); font-size:12.5px; margin:0 0 24px; line-height:1.55; }
 
-  /* ---- LOBBY ---- */
   .field-label{
-    display:block;
-    font-size:10.5px;
-    letter-spacing:0.14em;
-    text-transform:uppercase;
-    color:var(--brass);
-    margin-bottom:8px;
+    display:block; font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--brass); margin-bottom:8px;
   }
+  .field-row{ display:flex; gap:10px; margin-bottom:20px; }
+  .field-row .grow{ flex:1; margin-bottom:0; }
   input[type=text]{
-    width:100%;
-    padding:15px 16px;
-    background:var(--panel-2);
-    border:1px solid var(--border);
-    border-radius:10px;
-    color:var(--text);
-    font-family:'JetBrains Mono', monospace;
-    font-size:15px;
-    letter-spacing:0.03em;
-    margin-bottom:20px;
-    transition:border-color .15s ease, box-shadow .15s ease;
+    width:100%; padding:15px 16px; background:var(--panel-2); border:1px solid var(--border);
+    border-radius:10px; color:var(--text); font-family:'JetBrains Mono', monospace; font-size:15px;
+    letter-spacing:0.03em; transition:border-color .15s ease, box-shadow .15s ease;
   }
   input[type=text]::placeholder{ color:#565d68; }
-  input[type=text]:focus{
-    outline:none;
-    border-color:var(--brass);
-    box-shadow:0 0 0 3px rgba(201,162,39,0.18);
-  }
+  input[type=text]:focus{ outline:none; border-color:var(--brass); box-shadow:0 0 0 3px rgba(201,162,39,0.18); }
   input:disabled{ opacity:0.5; }
 
   button{
-    font-family:'Oswald', sans-serif;
-    font-weight:600;
-    letter-spacing:0.08em;
-    text-transform:uppercase;
-    font-size:14px;
-    width:100%;
-    padding:15px;
-    border:none;
-    border-radius:10px;
-    cursor:pointer;
-    background:linear-gradient(180deg, var(--brass-bright), var(--brass));
-    color:#1a1400;
+    font-family:'Oswald', sans-serif; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+    font-size:13.5px; padding:15px; border:none; border-radius:10px; cursor:pointer;
+    background:linear-gradient(180deg, var(--brass-bright), var(--brass)); color:#1a1400;
     box-shadow:0 6px 16px -6px rgba(201,162,39,0.55);
     transition:transform .12s ease, box-shadow .12s ease, filter .12s ease;
   }
   button:hover:not(:disabled){ filter:brightness(1.06); transform:translateY(-1px); }
   button:active:not(:disabled){ transform:translateY(0); }
   button:focus-visible{ outline:2px solid var(--brass-bright); outline-offset:2px; }
-  button:disabled{
-    background:#2a2e35; color:#666e79; box-shadow:none; cursor:not-allowed;
+  button:disabled{ background:#2a2e35; color:#666e79; box-shadow:none; cursor:not-allowed; }
+  button.join-btn{ width:100%; }
+  .code-btn{
+    flex:0 0 auto; width:auto; padding:0 16px; background:var(--panel-2); color:var(--text-dim);
+    border:1px solid var(--border); box-shadow:none; font-size:11px;
   }
+  .code-btn:hover:not(:disabled){ border-color:var(--brass); color:var(--brass-bright); filter:none; transform:none; }
 
   .error-banner{
-    background:rgba(226,83,74,0.12);
-    border:1px solid rgba(226,83,74,0.4);
-    color:#f3a29c;
-    font-size:12.5px;
-    padding:10px 12px;
-    border-radius:8px;
-    margin-bottom:18px;
-    line-height:1.5;
+    background:rgba(226,83,74,0.12); border:1px solid rgba(226,83,74,0.4); color:#f3a29c;
+    font-size:12.5px; padding:10px 12px; border-radius:8px; margin-bottom:18px; line-height:1.5;
   }
 
-  /* ---- ACTIVE CALL ---- */
-  .status-row{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin-bottom:22px;
-    font-size:12.5px;
-    color:var(--text-dim);
+  /* ---- ACTIVE ---- */
+  .room-strip{
+    display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+    margin-bottom:16px; flex-wrap:wrap;
   }
-  .led{
-    width:9px; height:9px; border-radius:50%;
-    background:var(--brass);
-    box-shadow:0 0 10px var(--brass);
-    animation:pulse 1.4s ease-in-out infinite;
-    flex-shrink:0;
-  }
-  .led.connected{ background:var(--green); box-shadow:0 0 10px var(--green); animation:none; }
-  .led.error{ background:var(--red); box-shadow:0 0 10px var(--red); animation:blink .6s steps(2) infinite; }
-  @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:0.35; } }
-  @keyframes blink{ 0%,100%{ opacity:1; } 50%{ opacity:0.2; } }
+  .room-code-tag{ font-size:12px; color:var(--text-dim); }
+  .room-code-tag strong{ color:var(--brass-bright); letter-spacing:0.05em; }
 
-  .status-text{ letter-spacing:0.02em; }
+  .seat-rail{ display:flex; gap:7px; margin-bottom:10px; flex-wrap:wrap; }
+  .seat-dot{
+    width:11px; height:11px; border-radius:50%; background:#22262d; border:1px solid var(--border);
+    transition:background .2s ease, box-shadow .2s ease;
+  }
+  .seat-dot.occupied{ background:var(--green); box-shadow:0 0 8px var(--green); }
+  .seat-dot.dialing{ background:var(--brass); box-shadow:0 0 8px var(--brass); animation:pulse 1.3s ease-in-out infinite; }
+  .seat-dot.self{ box-shadow:0 0 0 2px var(--brass-bright), 0 0 8px var(--green); background:var(--green); }
+  @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:0.3; } }
+
+  .status-text{ font-size:12.5px; color:var(--text-dim); margin-bottom:22px; letter-spacing:0.02em; }
   .status-text strong{ color:var(--text); }
 
   .video-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:0;
-    position:relative;
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:14px; margin-bottom:24px;
   }
-  @media(max-width:560px){ .video-grid{ grid-template-columns:1fr; gap:26px; } }
-
   .porthole{
-    position:relative;
-    background:#000;
-    border-radius:16px;
-    overflow:hidden;
-    aspect-ratio:4/3;
-    border:2px solid var(--border);
-    box-shadow:inset 0 0 30px rgba(0,0,0,0.6);
+    position:relative; background:#000; border-radius:14px; overflow:hidden; aspect-ratio:4/3;
+    border:2px solid var(--border); box-shadow:inset 0 0 24px rgba(0,0,0,0.6);
   }
-  .porthole.left{ margin-right:14px; }
-  .porthole.right{ margin-left:14px; }
-  @media(max-width:560px){ .porthole.left,.porthole.right{ margin:0; } }
-
+  .porthole.self{ border-color:rgba(201,162,39,0.5); }
   video{ width:100%; height:100%; object-fit:cover; display:block; background:#000; }
-
-  .porthole::after{
-    content:"";
-    position:absolute; inset:0;
-    border-radius:14px;
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,0.04);
-    pointer-events:none;
-  }
-
   .tag{
-    position:absolute; bottom:10px; left:10px;
-    background:rgba(11,13,16,0.72);
-    border:1px solid rgba(255,255,255,0.06);
-    padding:4px 9px;
-    border-radius:6px;
-    font-size:11px;
-    letter-spacing:0.04em;
-    color:var(--text-dim);
+    position:absolute; bottom:9px; left:9px; background:rgba(11,13,16,0.72);
+    border:1px solid rgba(255,255,255,0.06); padding:3px 8px; border-radius:6px;
+    font-size:10.5px; letter-spacing:0.03em; color:var(--text-dim); max-width:calc(100% - 18px);
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
   }
   .tag.live{ color:var(--green); }
-
-  .empty-port{
-    position:absolute; inset:0;
-    display:flex; align-items:center; justify-content:center;
-    color:#3a4048;
-    font-size:11px;
-    letter-spacing:0.12em;
-    text-transform:uppercase;
+  .empty-note{
+    grid-column:1/-1; text-align:center; color:#454b54; font-size:11.5px; letter-spacing:0.1em;
+    text-transform:uppercase; padding:18px 0;
   }
 
-  /* connector track — the signature element: the literal wire between the two lines */
-  .connector-track{
-    position:relative;
-    height:26px;
-    margin:2px 0 20px;
-  }
-  .connector-track svg{ width:100%; height:100%; display:block; overflow:visible; }
-  .connector-line{
-    stroke:var(--border);
-    stroke-width:2;
-    fill:none;
-    transition:stroke .25s ease;
-  }
-  .connector-line.dialing{
-    stroke:var(--brass);
-    stroke-dasharray:6 7;
-    animation:dash 0.9s linear infinite;
-    filter:drop-shadow(0 0 4px rgba(201,162,39,0.5));
-  }
-  .connector-line.live{
-    stroke:var(--green);
-    stroke-dasharray:none;
-    filter:drop-shadow(0 0 5px rgba(76,175,125,0.65));
-  }
-  @keyframes dash{ to{ stroke-dashoffset:-26; } }
-
-  .controls-row{
-    display:flex;
-    gap:12px;
-    margin-top:26px;
-  }
+  .controls-row{ display:flex; gap:12px; }
   .icon-btn{
-    flex:0 0 auto;
-    width:52px; height:52px;
-    padding:0;
-    border-radius:50%;
-    display:flex; align-items:center; justify-content:center;
-    background:var(--panel-2);
-    border:1px solid var(--border);
-    box-shadow:none;
+    flex:0 0 auto; width:52px; height:52px; padding:0; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; background:var(--panel-2);
+    border:1px solid var(--border); box-shadow:none;
   }
   .icon-btn:hover:not(:disabled){ border-color:var(--brass); filter:none; transform:none; }
-  .icon-btn svg{ width:20px; height:20px; }
+  .icon-btn svg{ width:20px; height:20px; stroke:var(--text); fill:none; stroke-width:1.8; }
   .icon-btn.off{ background:rgba(226,83,74,0.14); border-color:rgba(226,83,74,0.5); }
   .icon-btn.off svg{ stroke:var(--red); }
-  .icon-btn svg{ stroke:var(--text); fill:none; stroke-width:1.8; }
+  .hangup-btn{ flex:1 1 auto; background:linear-gradient(180deg,#ec6a61,var(--red)); color:#2a0805; box-shadow:0 6px 16px -6px rgba(226,83,74,0.5); }
 
-  .hangup-btn{
-    flex:1 1 auto;
-    background:linear-gradient(180deg,#ec6a61,var(--red));
-    color:#2a0805;
-    box-shadow:0 6px 16px -6px rgba(226,83,74,0.5);
+  @media(max-width:480px){
+    .console{ padding:28px 20px 24px; }
+    .field-row{ flex-direction:column; }
+    .code-btn{ width:100%; }
   }
-
   @media (prefers-reduced-motion: reduce){
-    .led, .connector-line.dialing, .icon-btn{ animation:none !important; transition:none !important; }
+    .seat-dot.dialing, .icon-btn{ animation:none !important; transition:none !important; }
   }
 </style>
 </head>
 
 <body ng-controller="MainController">
-  <div class="console">
+  <div class="console" ng-class="{wide: state==='active'}">
     <div class="rivet-bl"></div><div class="rivet-br"></div>
 
     <!-- LOBBY -->
     <div ng-if="state === 'lobby'">
-      <p class="eyebrow"><span class="dot"></span>Peer-to-peer · encrypted in transit</p>
+      <p class="eyebrow"><span class="dot"></span>Peer-to-peer · up to 8 seats</p>
       <h1>Direct Line</h1>
-      <p class="sub">One line, two seats. Whoever arrives first holds it open — the next person to type in is connected straight to them.</p>
+      <p class="sub">Everyone with the same room code lands in the same call. Leave the code blank to use the open shared room, or generate a private one and send it to your group.</p>
 
       <div ng-if="errorMessage" class="error-banner">{{ errorMessage }}</div>
 
       <label class="field-label" for="nameInput">Your name</label>
-      <input id="nameInput" type="text" ng-model="myName" placeholder="e.g. Priya"
-             ng-disabled="connecting" ng-keydown="$event.key==='Enter' && enterCallLine()">
-      <button ng-click="enterCallLine()" ng-disabled="!myName || connecting">
-        {{ connecting ? 'Opening line…' : 'Join the line' }}
+      <input id="nameInput" type="text" ng-model="myName" placeholder="e.g. Priya" ng-disabled="connecting"
+             style="margin-bottom:20px" ng-keydown="$event.key==='Enter' && joinRoom()">
+
+      <label class="field-label" for="roomInput">Room code (optional)</label>
+      <div class="field-row">
+        <input id="roomInput" class="grow" type="text" ng-model="roomCode" placeholder="e.g. friday-standup"
+               ng-disabled="connecting" ng-keydown="$event.key==='Enter' && joinRoom()">
+        <button class="code-btn" type="button" ng-click="generateRoomCode()" ng-disabled="connecting">Generate</button>
+      </div>
+
+      <button class="join-btn" ng-click="joinRoom()" ng-disabled="!myName || connecting">
+        {{ connecting ? 'Finding a seat…' : 'Join the room' }}
       </button>
     </div>
 
     <!-- ACTIVE -->
     <div ng-if="state === 'active'">
-      <p class="eyebrow"><span class="dot"></span>Peer-to-peer · encrypted in transit</p>
+      <p class="eyebrow"><span class="dot"></span>Peer-to-peer · up to 8 seats</p>
       <h1>Direct Line</h1>
 
-      <div class="status-row">
-        <span class="led" ng-class="{connected: peerConnected, error: hasError}"></span>
-        <span class="status-text">{{ statusText }}</span>
+      <div class="room-strip">
+        <span class="room-code-tag">Room — <strong>{{ activeRoomCode }}</strong></span>
+        <span class="room-code-tag">{{ mySeat ? ('Seat ' + mySeat + ' of 8') : '' }}</span>
       </div>
+
+      <div class="seat-rail">
+        <span class="seat-dot" ng-repeat="s in seats"
+              ng-class="{occupied: s.status==='occupied', dialing: s.status==='dialing', self: s.status==='self'}"
+              title="Seat {{ s.index }} — {{ s.status }}"></span>
+      </div>
+
+      <p class="status-text">{{ statusText }}</p>
 
       <div class="video-grid">
-        <div class="porthole left">
+        <div class="porthole self">
           <video id="myVideo" autoplay playsinline muted></video>
-          <div class="empty-port" ng-if="!myStream">NO SIGNAL</div>
           <div class="tag">You — {{ myName }}</div>
         </div>
-        <div class="porthole right">
-          <video id="peerVideo" autoplay playsinline></video>
-          <div class="empty-port" ng-if="!peerConnected">AWAITING PEER</div>
-          <div class="tag" ng-class="{live: peerConnected}">{{ peerConnected ? 'Connected peer — live' : 'Connected peer' }}</div>
-        </div>
-      </div>
 
-      <div class="connector-track">
-        <svg viewBox="0 0 100 10" preserveAspectRatio="none">
-          <line class="connector-line" ng-class="{dialing: connecting && !peerConnected, live: peerConnected}"
-                x1="0" y1="5" x2="100" y2="5"/>
-        </svg>
+        <div class="porthole" ng-repeat="p in participants track by p.id">
+          <video id="vid-{{ p.id }}" autoplay playsinline></video>
+          <div class="tag live">{{ p.name }}</div>
+        </div>
+
+        <div class="empty-note" ng-if="participants.length === 0">Waiting for others to join this room…</div>
       </div>
 
       <div class="controls-row">
@@ -366,137 +240,207 @@
 
 <script>
 angular.module('instantCallApp', [])
-.controller('MainController', ['$scope', function($scope){
+.controller('MainController', ['$scope', '$timeout', function($scope, $timeout){
+  const MAX_SEATS = 8;
+  const SEAT_TIMEOUT_MS = 4500;
+
   $scope.state = 'lobby';
   $scope.myName = '';
+  $scope.roomCode = '';
+  $scope.activeRoomCode = '';
   $scope.connecting = false;
-  $scope.peerConnected = false;
-  $scope.hasError = false;
-  $scope.statusText = '';
   $scope.errorMessage = '';
+  $scope.statusText = '';
+  $scope.mySeat = null;
+  $scope.seats = [];
+  $scope.participants = [];
+  $scope.myStream = null;
   $scope.micOn = true;
   $scope.camOn = true;
-  $scope.myStream = null;
-
-  const FIXED_LINE_ID = 'shared-single-line-webrtc-room';
-  const MAX_HOST_RETRIES = 3;
 
   let peerInstance = null;
-  let activeCall = null;
-  let hostRetryCount = 0;
+  let roomId = '';
+  const mediaCalls = {};
+  const dataConns = {};
 
   function safeApply(fn){
-    if ($scope.$$phase || $scope.$root.$$phase) fn();
-    else $scope.$apply(fn);
+    if ($scope.$$phase || $scope.$root.$$phase) fn(); else $scope.$apply(fn);
   }
 
-  $scope.enterCallLine = function(){
+  function sanitizeRoom(s){
+    const clean = (s || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+    return clean || 'lobby';
+  }
+
+  $scope.generateRoomCode = function(){
+    $scope.roomCode = Math.random().toString(36).slice(2, 8);
+  };
+
+  function initSeats(){
+    $scope.seats = [];
+    for (let i = 1; i <= MAX_SEATS; i++) $scope.seats.push({ index: i, status: 'empty' });
+  }
+
+  $scope.joinRoom = function(){
     $scope.errorMessage = '';
-    $scope.hasError = false;
     $scope.connecting = true;
     $scope.state = 'active';
     $scope.statusText = 'Acquiring camera and microphone…';
+    roomId = sanitizeRoom($scope.roomCode);
+    $scope.activeRoomCode = roomId;
+    initSeats();
 
     navigator.mediaDevices.getUserMedia({ video: true, audio: true })
       .then(function(stream){
         $scope.myStream = stream;
-        setTimeout(() => {
+        $timeout(() => {
           const el = document.getElementById('myVideo');
           if (el) el.srcObject = stream;
-        }, 50);
-        $scope.statusText = 'Checking if the line is free…';
-        tryToBeHost(stream);
+        }, 0);
+        claimSeat(1);
       })
       .catch(function(){
         safeApply(() => {
           $scope.state = 'lobby';
           $scope.connecting = false;
-          $scope.errorMessage = 'Camera and microphone access is required to join the line.';
+          $scope.errorMessage = 'Camera and microphone access is required to join a room.';
         });
       });
   };
 
-  function tryToBeHost(stream){
-    peerInstance = new Peer(FIXED_LINE_ID);
-
-    peerInstance.on('open', function(){
+  function claimSeat(n){
+    if (n > MAX_SEATS) {
+      cleanupMediaOnly();
       safeApply(() => {
-        $scope.statusText = 'Line open. Waiting for someone to join…';
+        $scope.state = 'lobby';
         $scope.connecting = false;
+        $scope.errorMessage = 'That room is full (8 of 8 seats taken). Try a different room code.';
       });
+      return;
+    }
+    safeApply(() => { $scope.statusText = 'Finding an open seat… (' + n + '/' + MAX_SEATS + ')'; });
+
+    const candidate = new Peer(roomId + '-seat' + n);
+
+    candidate.on('open', function(){
+      peerInstance = candidate;
+      onSeatClaimed(n);
     });
 
-    peerInstance.on('call', function(call){
-      activeCall = call;
-      call.answer(stream);
-      handleCallStream(call);
-    });
-
-    peerInstance.on('error', function(err){
+    candidate.on('error', function(err){
       if (err.type === 'unavailable-id') {
-        peerInstance.destroy();
-        connectAsChallenger(stream);
+        candidate.destroy();
+        claimSeat(n + 1);
       } else {
-        reportConnectionError('Connection issue while opening the line. Retrying…');
-        retryAsHost(stream);
-      }
-    });
-
-    peerInstance.on('disconnected', function(){
-      if ($scope.state === 'active' && !$scope.peerConnected) retryAsHost(stream);
-    });
-  }
-
-  function retryAsHost(stream){
-    if (hostRetryCount >= MAX_HOST_RETRIES || $scope.state !== 'active') return;
-    hostRetryCount++;
-    setTimeout(() => { if ($scope.state === 'active') tryToBeHost(stream); }, 1200);
-  }
-
-  function connectAsChallenger(stream){
-    safeApply(() => { $scope.statusText = 'Line occupied. Ringing the other person…'; });
-
-    peerInstance = new Peer();
-
-    peerInstance.on('open', function(){
-      activeCall = peerInstance.call(FIXED_LINE_ID, stream);
-      handleCallStream(activeCall);
-    });
-
-    peerInstance.on('error', function(err){
-      if (err.type === 'peer-unavailable') {
-        // Host stepped away right before we connected — try to take the open line ourselves.
-        peerInstance.destroy();
-        retryAsHost(stream);
-      } else {
-        reportConnectionError('Could not reach the other person. Retrying…');
+        try { candidate.destroy(); } catch(e){}
+        safeApply(() => { $scope.statusText = 'Connection hiccup — retrying…'; });
+        $timeout(() => { claimSeat(n); }, 1200);
       }
     });
   }
 
-  function handleCallStream(call){
-    call.on('stream', function(remoteStream){
-      safeApply(() => {
-        $scope.peerConnected = true;
-        $scope.connecting = false;
-        $scope.hasError = false;
-        $scope.statusText = 'Connected — you are live.';
-      });
-      setTimeout(() => {
-        const el = document.getElementById('peerVideo');
-        if (el) el.srcObject = remoteStream;
-      }, 50);
-    });
-
-    call.on('close', function(){ $scope.leaveCall(); });
-    call.on('error', function(){ reportConnectionError('The call dropped unexpectedly.'); });
-  }
-
-  function reportConnectionError(msg){
+  function onSeatClaimed(n){
     safeApply(() => {
-      $scope.hasError = true;
-      $scope.statusText = msg;
+      $scope.mySeat = n;
+      $scope.seats[n - 1].status = 'self';
+      $scope.connecting = false;
+      $scope.statusText = 'Seat ' + n + ' claimed — connecting to the room…';
     });
+
+    peerInstance.on('call', handleIncomingCall);
+    peerInstance.on('connection', handleIncomingData);
+    peerInstance.on('error', function(err){
+      if (err.type !== 'peer-unavailable') {
+        safeApply(() => { $scope.statusText = 'Signal hiccup — the room may briefly reconnect.'; });
+      }
+    });
+
+    for (let i = 1; i < n; i++) connectToSeat(i);
+
+    if (n === 1) {
+      safeApply(() => { $scope.statusText = 'You are first in — waiting for others to join.'; });
+    }
+  }
+
+  function connectToSeat(i){
+    const targetId = roomId + '-seat' + i;
+    $scope.seats[i - 1].status = 'dialing';
+
+    const call = peerInstance.call(targetId, $scope.myStream, { metadata: { name: $scope.myName } });
+    mediaCalls[targetId] = call;
+
+    call.on('stream', function(remoteStream){
+      addParticipant(targetId, i, ($scope.myName && call.metadata && call.metadata.name) || 'Guest', remoteStream);
+    });
+    call.on('close', function(){ removeParticipant(targetId, i); });
+
+    const conn = peerInstance.connect(targetId, { metadata: { name: $scope.myName } });
+    dataConns[targetId] = conn;
+    conn.on('open', function(){ conn.send({ type: 'hello', name: $scope.myName }); });
+    conn.on('data', function(data){
+      if (data && data.type === 'hello-ack') updateParticipantName(targetId, data.name);
+    });
+
+    $timeout(() => {
+      if ($scope.seats[i - 1] && $scope.seats[i - 1].status === 'dialing') {
+        $scope.seats[i - 1].status = 'empty';
+      }
+    }, SEAT_TIMEOUT_MS);
+  }
+
+  function handleIncomingCall(call){
+    const remoteName = (call.metadata && call.metadata.name) || 'Guest';
+    const remoteSeatMatch = call.peer.match(/-seat(\d+)$/);
+    const remoteSeat = remoteSeatMatch ? parseInt(remoteSeatMatch[1], 10) : null;
+
+    call.answer($scope.myStream);
+    mediaCalls[call.peer] = call;
+
+    call.on('stream', function(remoteStream){
+      addParticipant(call.peer, remoteSeat, remoteName, remoteStream);
+    });
+    call.on('close', function(){ removeParticipant(call.peer, remoteSeat); });
+  }
+
+  function handleIncomingData(conn){
+    dataConns[conn.peer] = conn;
+    conn.on('data', function(data){
+      if (data && data.type === 'hello') {
+        conn.send({ type: 'hello-ack', name: $scope.myName });
+        if (data.name) updateParticipantName(conn.peer, data.name);
+      }
+    });
+  }
+
+  function addParticipant(id, seatIndex, name, stream){
+    safeApply(() => {
+      if (seatIndex && $scope.seats[seatIndex - 1]) $scope.seats[seatIndex - 1].status = 'occupied';
+      let p = $scope.participants.find(x => x.id === id);
+      if (!p) { p = { id: id, name: name, seat: seatIndex }; $scope.participants.push(p); }
+      else { p.name = name; p.seat = seatIndex; }
+      $scope.statusText = $scope.participants.length + (($scope.participants.length === 1) ? ' other person on the line.' : ' others on the line.');
+    });
+    $timeout(() => {
+      const el = document.getElementById('vid-' + id);
+      if (el) el.srcObject = stream;
+    }, 0);
+  }
+
+  function updateParticipantName(id, name){
+    if (!name) return;
+    safeApply(() => {
+      const p = $scope.participants.find(x => x.id === id);
+      if (p) p.name = name;
+    });
+  }
+
+  function removeParticipant(id, seatIndex){
+    safeApply(() => {
+      $scope.participants = $scope.participants.filter(x => x.id !== id);
+      if (seatIndex && $scope.seats[seatIndex - 1]) $scope.seats[seatIndex - 1].status = 'empty';
+    });
+    delete mediaCalls[id];
+    if (dataConns[id]) { try { dataConns[id].close(); } catch(e){} delete dataConns[id]; }
   }
 
   $scope.toggleMic = function(){
@@ -511,31 +455,36 @@ angular.module('instantCallApp', [])
     $scope.myStream.getVideoTracks().forEach(t => t.enabled = $scope.camOn);
   };
 
-  $scope.leaveCall = function(){
-    if (activeCall) { try { activeCall.close(); } catch(e){} }
-    if (peerInstance) { try { peerInstance.destroy(); } catch(e){} }
-    if ($scope.myStream) $scope.myStream.getTracks().forEach(t => t.stop());
+  function cleanupMediaOnly(){
+    if ($scope.myStream) { $scope.myStream.getTracks().forEach(t => t.stop()); $scope.myStream = null; }
+  }
 
-    activeCall = null;
-    peerInstance = null;
-    hostRetryCount = 0;
+  $scope.leaveCall = function(){
+    Object.keys(mediaCalls).forEach(id => { try { mediaCalls[id].close(); } catch(e){} delete mediaCalls[id]; });
+    Object.keys(dataConns).forEach(id => { try { dataConns[id].close(); } catch(e){} delete dataConns[id]; });
+    if (peerInstance) { try { peerInstance.destroy(); } catch(e){} peerInstance = null; }
+    cleanupMediaOnly();
 
     $scope.state = 'lobby';
     $scope.connecting = false;
-    $scope.peerConnected = false;
-    $scope.hasError = false;
     $scope.errorMessage = '';
-    $scope.myStream = null;
+    $scope.statusText = '';
+    $scope.mySeat = null;
+    $scope.participants = [];
     $scope.micOn = true;
     $scope.camOn = true;
     $scope.myName = '';
+    initSeats();
   };
 
   window.addEventListener('beforeunload', function(){
-    if (activeCall) { try { activeCall.close(); } catch(e){} }
+    Object.keys(mediaCalls).forEach(id => { try { mediaCalls[id].close(); } catch(e){} });
+    Object.keys(dataConns).forEach(id => { try { dataConns[id].close(); } catch(e){} });
     if (peerInstance) { try { peerInstance.destroy(); } catch(e){} }
     if ($scope.myStream) $scope.myStream.getTracks().forEach(t => t.stop());
   });
+
+  initSeats();
 }]);
 </script>
 </body>
