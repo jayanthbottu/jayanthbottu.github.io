@@ -5153,3 +5153,2096 @@ Use parameterized queries/prepared statements.
 
 ---
 
+# Complete DSA Revision Document
+# 1. What is DSA?
+
+## Data Structure
+A **data structure** is a way of organizing and storing data so that it can be accessed and modified efficiently.
+
+## Algorithm
+An **algorithm** is a step-by-step procedure to solve a problem.
+
+## Why DSA is Important?
+- Improves problem-solving skills
+- Reduces time and space complexity
+- Essential for coding interviews
+- Helps write efficient programs
+
+---
+
+# 2. Complexity Analysis
+
+## Time Complexity
+Measures how the running time grows with input size.
+
+## Space Complexity
+Measures how much extra memory is used.
+
+## Asymptotic Notations
+
+| Notation | Meaning |
+|----------|---------|
+| Big-O `O` | Upper bound / worst case |
+| Omega `Ω` | Lower bound / best case |
+| Theta `Θ` | Tight bound / average exact growth |
+
+---
+
+# 3. Common Time Complexities
+
+| Complexity | Name | Example |
+|------------|------|---------|
+| `O(1)` | Constant | Array access |
+| `O(log n)` | Logarithmic | Binary search |
+| `O(n)` | Linear | Linear search |
+| `O(n log n)` | Linearithmic | Merge sort |
+| `O(n²)` | Quadratic | Bubble sort |
+| `O(2ⁿ)` | Exponential | Subsets recursion |
+| `O(n!)` | Factorial | Permutations |
+
+---
+
+# 4. Rules for Calculating Complexity
+
+1. Ignore constants  
+   `O(2n) = O(n)`
+
+2. Ignore lower-order terms  
+   `O(n² + n) = O(n²)`
+
+3. Nested loops often multiply  
+   ```text
+   for i in n:
+       for j in n:
+           work
+   ```
+   Complexity: `O(n²)`
+
+4. Sequential loops add  
+   ```text
+   O(n) + O(n) = O(n)
+   ```
+
+5. Binary search divides input  
+   Complexity: `O(log n)`
+
+---
+
+# 5. Space Complexity Basics
+
+## Extra Space
+Temporary memory used apart from input.
+
+## Examples
+- Iterative sum: `O(1)`
+- Recursion depth `n`: `O(n)` stack space
+- Hash map of `n` elements: `O(n)`
+- Merge sort: `O(n)` auxiliary space
+- Quick sort: `O(log n)` average stack space
+
+---
+
+# 6. Recursion
+
+## What is Recursion?
+A function calling itself to solve smaller subproblems.
+
+## Key Components
+1. Base case
+2. Recursive case
+3. Progress toward base case
+
+## Example
+```python
+def factorial(n):
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+```
+
+## Important Points
+- Always define base case
+- Avoid infinite recursion
+- Recursion uses call stack
+- Many recursive solutions can be optimized using memoization
+
+---
+
+# 7. Arrays
+
+## What is an Array?
+A contiguous block of memory storing elements of the same type.
+
+## Basic Complexities
+
+| Operation | Complexity |
+|-----------|------------|
+| Access by index | `O(1)` |
+| Search | `O(n)` |
+| Insert at end | `O(1)` amortized |
+| Insert at position | `O(n)` |
+| Delete at position | `O(n)` |
+
+---
+
+# 8. Important Array Patterns
+
+## 1. Prefix Sum
+Useful for range sum queries.
+
+```python
+prefix = [0] * n
+prefix[0] = arr[0]
+
+for i in range(1, n):
+    prefix[i] = prefix[i - 1] + arr[i]
+```
+
+Range sum from `l` to `r`:
+```python
+prefix[r] - prefix[l - 1]
+```
+
+## 2. Two Pointers
+Used for sorted arrays, pair sum, triplets, etc.
+
+```python
+left = 0
+right = n - 1
+
+while left < right:
+    total = arr[left] + arr[right]
+    if total == target:
+        break
+    elif total < target:
+        left += 1
+    else:
+        right -= 1
+```
+
+## 3. Sliding Window
+Used for subarray/substring problems.
+
+```python
+window_sum = 0
+left = 0
+
+for right in range(n):
+    window_sum += arr[right]
+
+    while window_sum > target:
+        window_sum -= arr[left]
+        left += 1
+```
+
+## 4. Kadane’s Algorithm
+Maximum subarray sum.
+
+```python
+max_sum = arr[0]
+current = arr[0]
+
+for i in range(1, n):
+    current = max(arr[i], current + arr[i])
+    max_sum = max(max_sum, current)
+```
+
+## 5. Dutch National Flag Algorithm
+Sort array of 0s, 1s, and 2s.
+
+```python
+low = 0
+mid = 0
+high = n - 1
+
+while mid <= high:
+    if arr[mid] == 0:
+        arr[low], arr[mid] = arr[mid], arr[low]
+        low += 1
+        mid += 1
+    elif arr[mid] == 1:
+        mid += 1
+    else:
+        arr[mid], arr[high] = arr[high], arr[mid]
+        high -= 1
+```
+
+---
+
+# 9. Important Array Problems
+
+## Missing Number
+If array contains numbers from 1 to n with one missing:
+```python
+total = n * (n + 1) // 2
+missing = total - sum(arr)
+```
+
+## Majority Element
+Element appearing more than `n/2` times.
+
+### Boyer-Moore Voting Algorithm
+```python
+candidate = None
+count = 0
+
+for num in arr:
+    if count == 0:
+        candidate = num
+    count += 1 if num == candidate else -1
+```
+
+## Trapping Rain Water
+Use two pointers or prefix max arrays.
+
+Idea:
+```text
+water[i] = min(left_max[i], right_max[i]) - height[i]
+```
+
+---
+
+# 10. Strings
+
+## Important String Concepts
+- Strings are often immutable
+- Use string builders for frequent modifications
+- Many string problems use hashing, sliding window, or two pointers
+
+---
+
+# 11. Common String Problems
+
+## Check Palindrome
+```python
+s == s[::-1]
+```
+
+Or two pointers:
+```python
+left, right = 0, len(s) - 1
+
+while left < right:
+    if s[left] != s[right]:
+        return False
+    left += 1
+    right -= 1
+```
+
+## Anagram Check
+```python
+sorted(s1) == sorted(s2)
+```
+
+Or frequency count.
+
+## Longest Substring Without Repeating Characters
+Use sliding window with hash set/map.
+
+```python
+left = 0
+seen = set()
+ans = 0
+
+for right in range(len(s)):
+    while s[right] in seen:
+        seen.remove(s[left])
+        left += 1
+    seen.add(s[right])
+    ans = max(ans, right - left + 1)
+```
+
+---
+
+# 12. String Matching Algorithms
+
+## Naive Pattern Search
+- Complexity: `O(n * m)`
+
+## KMP Algorithm
+- Complexity: `O(n + m)`
+- Uses LPS / prefix function
+
+## Rabin-Karp
+- Rolling hash
+- Average `O(n + m)`
+
+## Z Algorithm
+- Finds pattern occurrences in linear time
+
+---
+
+# 13. Searching
+
+## Linear Search
+```python
+for i in range(n):
+    if arr[i] == target:
+        return i
+return -1
+```
+
+Complexity: `O(n)`
+
+---
+
+# 14. Binary Search
+
+## Condition
+Array must be sorted.
+
+## Standard Binary Search
+```python
+left, right = 0, n - 1
+
+while left <= right:
+    mid = (left + right) // 2
+
+    if arr[mid] == target:
+        return mid
+    elif arr[mid] < target:
+        left = mid + 1
+    else:
+        right = mid - 1
+
+return -1
+```
+
+Complexity: `O(log n)`
+
+---
+
+# 15. Binary Search Variations
+
+## Lower Bound
+First index where `arr[i] >= target`.
+
+```python
+left, right = 0, n
+
+while left < right:
+    mid = (left + right) // 2
+
+    if arr[mid] < target:
+        left = mid + 1
+    else:
+        right = mid
+
+return left
+```
+
+## Upper Bound
+First index where `arr[i] > target`.
+
+```python
+left, right = 0, n
+
+while left < right:
+    mid = (left + right) // 2
+
+    if arr[mid] <= target:
+        left = mid + 1
+    else:
+        right = mid
+
+return left
+```
+
+---
+
+# 16. Binary Search on Answer
+
+Used when answer lies in a range and we need minimum/maximum valid value.
+
+Examples:
+- Allocate minimum pages
+- Split array largest sum
+- Aggressive cows
+- Square root
+
+Template:
+```python
+left, right = low, high
+ans = high
+
+while left <= right:
+    mid = (left + right) // 2
+
+    if is_valid(mid):
+        ans = mid
+        right = mid - 1
+    else:
+        left = mid + 1
+```
+
+---
+
+# 17. Sorting Algorithms
+
+## Sorting Complexity Table
+
+| Algorithm | Best | Average | Worst | Space | Stable? |
+|-----------|------|---------|-------|-------|---------|
+| Bubble Sort | `O(n)` | `O(n²)` | `O(n²)` | `O(1)` | Yes |
+| Selection Sort | `O(n²)` | `O(n²)` | `O(n²)` | `O(1)` | No |
+| Insertion Sort | `O(n)` | `O(n²)` | `O(n²)` | `O(1)` | Yes |
+| Merge Sort | `O(n log n)` | `O(n log n)` | `O(n log n)` | `O(n)` | Yes |
+| Quick Sort | `O(n log n)` | `O(n log n)` | `O(n²)` | `O(log n)` | No |
+| Heap Sort | `O(n log n)` | `O(n log n)` | `O(n log n)` | `O(1)` | No |
+| Counting Sort | `O(n + k)` | `O(n + k)` | `O(n + k)` | `O(k)` | Yes |
+| Radix Sort | `O(d * (n + k))` | Same | Same | `O(n + k)` | Yes |
+
+---
+
+# 18. Important Sorting Concepts
+
+## Stability
+If two elements have equal values, their original order is preserved.
+
+Stable:
+- Merge sort
+- Insertion sort
+- Bubble sort
+- Counting sort
+
+Not stable:
+- Quick sort
+- Heap sort
+- Selection sort
+
+## In-place Sorting
+Uses constant extra space.
+
+Examples:
+- Quick sort
+- Heap sort
+- Selection sort
+- Insertion sort
+
+---
+
+# 19. Linked List
+
+## What is a Linked List?
+A linear data structure where elements are stored in nodes.
+
+Each node contains:
+- Data
+- Pointer/reference to next node
+
+---
+
+# 20. Types of Linked List
+
+1. Singly Linked List
+2. Doubly Linked List
+3. Circular Linked List
+
+---
+
+# 21. Linked List Complexities
+
+| Operation | Singly LL | Doubly LL |
+|-----------|-----------|-----------|
+| Access | `O(n)` | `O(n)` |
+| Insert at head | `O(1)` | `O(1)` |
+| Insert at tail | `O(n)` without tail pointer | `O(1)` with tail pointer |
+| Delete node | `O(n)` | `O(1)` if node known |
+| Search | `O(n)` | `O(n)` |
+
+---
+
+# 22. Important Linked List Problems
+
+## Reverse Linked List
+```python
+prev = None
+curr = head
+
+while curr:
+    next_node = curr.next
+    curr.next = prev
+    prev = curr
+    curr = next_node
+
+head = prev
+```
+
+## Detect Cycle
+Floyd’s Cycle Detection:
+```python
+slow = head
+fast = head
+
+while fast and fast.next:
+    slow = slow.next
+    fast = fast.next.next
+
+    if slow == fast:
+        return True
+
+return False
+```
+
+## Find Middle Node
+```python
+slow = head
+fast = head
+
+while fast and fast.next:
+    slow = slow.next
+    fast = fast.next.next
+
+return slow
+```
+
+## Merge Two Sorted Lists
+Use dummy node and compare heads.
+
+## Remove Nth Node From End
+Use two pointers with gap `n`.
+
+## Intersection of Two Linked Lists
+Move pointers until they meet after switching heads.
+
+## Clone Linked List with Random Pointer
+Use hash map or interleaving method.
+
+---
+
+# 23. Stack
+
+## What is Stack?
+LIFO data structure.
+
+Operations:
+- `push`
+- `pop`
+- `peek/top`
+- `isEmpty`
+
+All usually `O(1)`.
+
+---
+
+# 24. Stack Applications
+
+- Function call stack
+- Expression evaluation
+- Parenthesis balancing
+- Undo/redo operations
+- Backtracking
+- Monotonic stack problems
+
+---
+
+# 25. Important Stack Problems
+
+## Balanced Parentheses
+```python
+stack = []
+
+for ch in s:
+    if ch in "([{":
+        stack.append(ch)
+    else:
+        if not stack:
+            return False
+
+        top = stack.pop()
+
+        if ch == ')' and top != '(':
+            return False
+        if ch == ']' and top != '[':
+            return False
+        if ch == '}' and top != '{':
+            return False
+
+return not stack
+```
+
+## Min Stack
+Support `push`, `pop`, `top`, and `getMin` in `O(1)`.
+
+## Next Greater Element
+Use monotonic decreasing stack.
+
+## Largest Rectangle in Histogram
+Use stack to track indices.
+
+---
+
+# 26. Queue
+
+## What is Queue?
+FIFO data structure.
+
+Operations:
+- `enqueue`
+- `dequeue`
+- `front`
+- `rear`
+
+---
+
+# 27. Types of Queue
+
+1. Simple Queue
+2. Circular Queue
+3. Double-Ended Queue (Deque)
+4. Priority Queue
+
+---
+
+# 28. Queue Applications
+
+- BFS traversal
+- Task scheduling
+- Printer queue
+- Circular buffer
+- Sliding window maximum using deque
+
+---
+
+# 29. Sliding Window Maximum
+
+Use deque to maintain decreasing order.
+
+```python
+from collections import deque
+
+dq = deque()
+result = []
+
+for i in range(n):
+    while dq and dq[0] <= i - k:
+        dq.popleft()
+
+    while dq and arr[dq[-1]] <= arr[i]:
+        dq.pop()
+
+    dq.append(i)
+
+    if i >= k - 1:
+        result.append(arr[dq[0]])
+```
+
+---
+
+# 30. Hashing
+
+## What is Hashing?
+Mapping keys to values using a hash function.
+
+## Common Structures
+- Hash Map / Dictionary
+- Hash Set
+
+---
+
+# 31. Hash Table Complexities
+
+| Operation | Average | Worst |
+|-----------|---------|-------|
+| Insert | `O(1)` | `O(n)` |
+| Search | `O(1)` | `O(n)` |
+| Delete | `O(1)` | `O(n)` |
+
+---
+
+# 32. Collision Handling
+
+1. Chaining
+2. Open Addressing
+   - Linear probing
+   - Quadratic probing
+   - Double hashing
+
+---
+
+# 33. Hashing Applications
+
+- Frequency counting
+- Duplicate detection
+- Two-sum problem
+- Subarray sum equals K
+- Anagram grouping
+- LRU cache support
+
+---
+
+# 34. Two Sum Problem
+
+```python
+seen = {}
+
+for i, num in enumerate(nums):
+    need = target - num
+    if need in seen:
+        return [seen[need], i]
+    seen[num] = i
+```
+
+---
+
+# 35. Trees
+
+## What is a Tree?
+A hierarchical non-linear data structure.
+
+## Basic Terms
+- Root
+- Node
+- Edge
+- Parent
+- Child
+- Leaf
+- Height
+- Depth
+- Subtree
+
+---
+
+# 36. Binary Tree
+
+Each node has at most two children:
+- Left child
+- Right child
+
+---
+
+# 37. Tree Traversals
+
+## Depth First Traversals
+
+### Inorder
+Left → Root → Right
+
+### Preorder
+Root → Left → Right
+
+### Postorder
+Left → Right → Root
+
+## Breadth First Traversal
+Level order traversal using queue.
+
+---
+
+# 38. Recursive Traversals
+
+```python
+def inorder(root):
+    if root:
+        inorder(root.left)
+        print(root.val)
+        inorder(root.right)
+
+def preorder(root):
+    if root:
+        print(root.val)
+        preorder(root.left)
+        preorder(root.right)
+
+def postorder(root):
+    if root:
+        postorder(root.left)
+        postorder(root.right)
+        print(root.val)
+```
+
+---
+
+# 39. Level Order Traversal
+
+```python
+from collections import deque
+
+queue = deque([root])
+
+while queue:
+    node = queue.popleft()
+    print(node.val)
+
+    if node.left:
+        queue.append(node.left)
+    if node.right:
+        queue.append(node.right)
+```
+
+---
+
+# 40. Important Tree Problems
+
+## Height of Binary Tree
+```python
+def height(root):
+    if not root:
+        return 0
+    return 1 + max(height(root.left), height(root.right))
+```
+
+## Diameter of Binary Tree
+Longest path between any two nodes.
+
+```python
+def diameter(root):
+    ans = 0
+
+    def dfs(node):
+        nonlocal ans
+        if not node:
+            return 0
+
+        left = dfs(node.left)
+        right = dfs(node.right)
+
+        ans = max(ans, left + right)
+        return 1 + max(left, right)
+
+    dfs(root)
+    return ans
+```
+
+## Check Balanced Tree
+For every node:
+```text
+abs(height(left) - height(right)) <= 1
+```
+
+## Lowest Common Ancestor
+```python
+def lca(root, p, q):
+    if not root or root == p or root == q:
+        return root
+
+    left = lca(root.left, p, q)
+    right = lca(root.right, p, q)
+
+    if left and right:
+        return root
+
+    return left if left else right
+```
+
+---
+
+# 41. Binary Search Tree
+
+## BST Property
+For every node:
+- Left subtree values < node value
+- Right subtree values > node value
+
+---
+
+# 42. BST Operations
+
+## Search
+```python
+def search(root, target):
+    if not root or root.val == target:
+        return root
+
+    if target < root.val:
+        return search(root.left, target)
+    else:
+        return search(root.right, target)
+```
+
+## Insert
+```python
+def insert(root, val):
+    if not root:
+        return Node(val)
+
+    if val < root.val:
+        root.left = insert(root.left, val)
+    else:
+        root.right = insert(root.right, val)
+
+    return root
+```
+
+## Delete
+Three cases:
+1. Node has no child
+2. Node has one child
+3. Node has two children  
+   Replace with inorder successor or predecessor.
+
+---
+
+# 43. Validate BST
+
+```python
+def validate(root, low=float('-inf'), high=float('inf')):
+    if not root:
+        return True
+
+    if root.val <= low or root.val >= high:
+        return False
+
+    return (
+        validate(root.left, low, root.val) and
+        validate(root.right, root.val, high)
+    )
+```
+
+---
+
+# 44. Balanced Trees
+
+## Why Needed?
+Normal BST can become skewed and degrade to `O(n)`.
+
+## Types
+- AVL Tree
+- Red-Black Tree
+
+## AVL Property
+Balance factor:
+```text
+balance = height(left) - height(right)
+```
+Must be in `{-1, 0, 1}`
+
+---
+
+# 45. Heaps / Priority Queue
+
+## What is Heap?
+A complete binary tree where:
+- Min Heap: parent <= children
+- Max Heap: parent >= children
+
+---
+
+# 46. Heap Complexities
+
+| Operation | Complexity |
+|-----------|------------|
+| Insert | `O(log n)` |
+| Delete min/max | `O(log n)` |
+| Peek | `O(1)` |
+| Heapify array | `O(n)` |
+
+---
+
+# 47. Heap Applications
+
+- Priority queue
+- Heap sort
+- Top K elements
+- K largest/smallest
+- Merge K sorted lists
+- Median of stream
+
+---
+
+# 48. Heap Sort
+
+1. Build max heap
+2. Swap root with last element
+3. Reduce heap size
+4. Heapify root
+
+Complexity: `O(n log n)`
+
+---
+
+# 49. Top K Elements
+
+Use heap.
+
+For K largest:
+- Use min heap of size K
+
+For K smallest:
+- Use max heap of size K
+
+---
+
+# 50. Median of Data Stream
+
+Use two heaps:
+- Max heap for lower half
+- Min heap for upper half
+
+Balance sizes.
+
+---
+
+# 51. Graphs
+
+## What is Graph?
+A graph is a collection of vertices and edges.
+
+---
+
+# 52. Graph Terminology
+
+- Vertex / Node
+- Edge
+- Directed / Undirected
+- Weighted / Unweighted
+- Degree
+- In-degree
+- Out-degree
+- Path
+- Cycle
+- Connected component
+
+---
+
+# 53. Graph Representation
+
+## Adjacency Matrix
+- Space: `O(V²)`
+- Edge check: `O(1)`
+
+## Adjacency List
+- Space: `O(V + E)`
+- Better for sparse graphs
+
+---
+
+# 54. Breadth First Search
+
+Uses queue.
+
+```python
+from collections import deque
+
+def bfs(graph, start):
+    visited = set([start])
+    queue = deque([start])
+
+    while queue:
+        node = queue.popleft()
+        print(node)
+
+        for neighbor in graph[node]:
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append(neighbor)
+```
+
+Complexity: `O(V + E)`
+
+---
+
+# 55. Depth First Search
+
+Uses recursion or stack.
+
+```python
+def dfs(node, graph, visited):
+    visited.add(node)
+    print(node)
+
+    for neighbor in graph[node]:
+        if neighbor not in visited:
+            dfs(neighbor, graph, visited)
+```
+
+Complexity: `O(V + E)`
+
+---
+
+# 56. Cycle Detection
+
+## Undirected Graph
+Use DFS with parent tracking.
+
+If you find visited neighbor that is not parent, cycle exists.
+
+## Directed Graph
+Use DFS with recursion stack or Kahn’s algorithm.
+
+---
+
+# 57. Topological Sorting
+
+Only for Directed Acyclic Graph (DAG).
+
+## Kahn’s Algorithm
+Use in-degree queue.
+
+```python
+from collections import deque
+
+indegree = {node: 0 for node in graph}
+for node in graph:
+    for neighbor in graph[node]:
+        indegree[neighbor] += 1
+
+queue = deque([node for node in graph if indegree[node] == 0])
+order = []
+
+while queue:
+    node = queue.popleft()
+    order.append(node)
+
+    for neighbor in graph[node]:
+        indegree[neighbor] -= 1
+        if indegree[neighbor] == 0:
+            queue.append(neighbor)
+```
+
+---
+
+# 58. Shortest Path Algorithms
+
+## BFS for Unweighted Graph
+Gives shortest path in terms of number of edges.
+
+## Dijkstra
+For non-negative weighted graphs.
+
+Complexity with priority queue:
+```text
+O((V + E) log V)
+```
+
+## Bellman-Ford
+Works with negative weights.
+
+Complexity:
+```text
+O(V * E)
+```
+
+## Floyd-Warshall
+All-pairs shortest path.
+
+Complexity:
+```text
+O(V³)
+```
+
+---
+
+# 59. Dijkstra Algorithm Template
+
+```python
+import heapq
+
+def dijkstra(graph, start):
+    dist = {node: float('inf') for node in graph}
+    dist[start] = 0
+
+    heap = [(0, start)]
+
+    while heap:
+        d, node = heapq.heappop(heap)
+
+        if d > dist[node]:
+            continue
+
+        for neighbor, weight in graph[node]:
+            new_dist = d + weight
+
+            if new_dist < dist[neighbor]:
+                dist[neighbor] = new_dist
+                heapq.heappush(heap, (new_dist, neighbor))
+
+    return dist
+```
+
+---
+
+# 60. Minimum Spanning Tree
+
+## Spanning Tree
+Connects all vertices with minimum number of edges and no cycles.
+
+## MST Algorithms
+1. Kruskal’s Algorithm
+2. Prim’s Algorithm
+
+---
+
+# 61. Kruskal’s Algorithm
+
+- Sort edges by weight
+- Use DSU to avoid cycles
+- Pick smallest safe edge
+
+Complexity:
+```text
+O(E log E)
+```
+
+---
+
+# 62. Prim’s Algorithm
+
+- Start from any node
+- Grow MST by choosing smallest edge from visited set to unvisited set
+- Use priority queue
+
+Complexity:
+```text
+O(E log V)
+```
+
+---
+
+# 63. Disjoint Set Union (DSU)
+
+## Operations
+- `find(x)`
+- `union(x, y)`
+
+## Optimizations
+- Union by rank/size
+- Path compression
+
+## Template
+```python
+class DSU:
+    def __init__(self, n):
+        self.parent = list(range(n))
+        self.rank = [0] * n
+
+    def find(self, x):
+        if self.parent[x] != x:
+            self.parent[x] = self.find(self.parent[x])
+        return self.parent[x]
+
+    def union(self, x, y):
+        px = self.find(x)
+        py = self.find(y)
+
+        if px == py:
+            return False
+
+        if self.rank[px] < self.rank[py]:
+            self.parent[px] = py
+        elif self.rank[px] > self.rank[py]:
+            self.parent[py] = px
+        else:
+            self.parent[py] = px
+            self.rank[px] += 1
+
+        return True
+```
+
+---
+
+# 64. Bipartite Graph
+
+A graph can be colored using two colors such that no adjacent nodes have same color.
+
+Check using BFS/DFS coloring.
+
+---
+
+# 65. Strongly Connected Components
+
+Used in directed graphs.
+
+Algorithms:
+- Kosaraju’s Algorithm
+- Tarjan’s Algorithm
+
+---
+
+# 66. Bridges and Articulation Points
+
+## Bridge
+Edge whose removal increases number of connected components.
+
+## Articulation Point
+Vertex whose removal increases number of connected components.
+
+Use DFS with discovery time and low-link values.
+
+---
+
+# 67. Dynamic Programming
+
+## What is DP?
+A technique to solve problems by breaking them into overlapping subproblems and storing results.
+
+## Two Approaches
+1. Memoization (Top-down)
+2. Tabulation (Bottom-up)
+
+---
+
+# 68. Steps to Solve DP Problems
+
+1. Identify if problem has optimal substructure
+2. Identify overlapping subproblems
+3. Define state
+4. Define recurrence relation
+5. Add memoization or create table
+6. Optimize space if possible
+
+---
+
+# 69. Memoization vs Tabulation
+
+| Memoization | Tabulation |
+|-------------|------------|
+| Top-down | Bottom-up |
+| Uses recursion | Uses iteration |
+| Easier for some problems | Often faster |
+| Uses call stack | Uses table |
+
+---
+
+# 70. Classic DP Problems
+
+## Fibonacci
+```python
+def fib(n, memo={}):
+    if n <= 1:
+        return n
+    if n in memo:
+        return memo[n]
+
+    memo[n] = fib(n - 1, memo) + fib(n - 2, memo)
+    return memo[n]
+```
+
+## Climbing Stairs
+```python
+dp[0] = 1
+dp[1] = 1
+
+for i in range(2, n + 1):
+    dp[i] = dp[i - 1] + dp[i - 2]
+```
+
+## Coin Change
+Minimum coins to make amount.
+
+```python
+dp = [float('inf')] * (amount + 1)
+dp[0] = 0
+
+for coin in coins:
+    for x in range(coin, amount + 1):
+        dp[x] = min(dp[x], dp[x - coin] + 1)
+```
+
+## Longest Increasing Subsequence
+`dp[i]` = LIS ending at `i`
+
+```python
+dp = [1] * n
+
+for i in range(n):
+    for j in range(i):
+        if arr[j] < arr[i]:
+            dp[i] = max(dp[i], dp[j] + 1)
+```
+
+Can be optimized to `O(n log n)` using binary search.
+
+## Longest Common Subsequence
+```python
+if s1[i - 1] == s2[j - 1]:
+    dp[i][j] = 1 + dp[i - 1][j - 1]
+else:
+    dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+```
+
+## 0/1 Knapsack
+```python
+dp = [0] * (W + 1)
+
+for weight, value in items:
+    for w in range(W, weight - 1, -1):
+        dp[w] = max(dp[w], dp[w - weight] + value)
+```
+
+## Edit Distance
+Operations:
+- Insert
+- Delete
+- Replace
+
+```python
+if s1[i - 1] == s2[j - 1]:
+    dp[i][j] = dp[i - 1][j - 1]
+else:
+    dp[i][j] = 1 + min(
+        dp[i - 1][j],      # delete
+        dp[i][j - 1],      # insert
+        dp[i - 1][j - 1]   # replace
+    )
+```
+
+---
+
+# 71. Greedy Algorithms
+
+## What is Greedy?
+Make the locally optimal choice at each step with the hope of finding global optimum.
+
+## Greedy Works When
+- Problem has greedy choice property
+- Optimal substructure exists
+
+---
+
+# 72. Common Greedy Problems
+
+## Activity Selection
+Sort by end time.
+
+## Fractional Knapsack
+Sort by value/weight ratio.
+
+## Job Sequencing with Deadlines
+Sort by profit and assign latest available slot.
+
+## Huffman Coding
+Use min heap and combine two lowest frequencies.
+
+## Minimum Platforms
+Sort arrival and departure times.
+
+## Interval Scheduling
+Sort intervals and choose non-overlapping ones.
+
+---
+
+# 73. Greedy vs DP
+
+| Greedy | DP |
+|--------|----|
+| Chooses best local option | Considers multiple subproblems |
+| Faster | Usually slower |
+| Works for limited problems | More general |
+
+---
+
+# 74. Backtracking
+
+## What is Backtracking?
+Build solution incrementally and remove choices that fail.
+
+## Used For
+- Subsets
+- Permutations
+- Combinations
+- N-Queens
+- Sudoku
+- Maze solving
+
+---
+
+# 75. Subsets Template
+
+```python
+def subsets(nums):
+    result = []
+
+    def backtrack(start, path):
+        result.append(path[:])
+
+        for i in range(start, len(nums)):
+            path.append(nums[i])
+            backtrack(i + 1, path)
+            path.pop()
+
+    backtrack(0, [])
+    return result
+```
+
+---
+
+# 76. Permutations Template
+
+```python
+def permutations(nums):
+    result = []
+
+    def backtrack(path, used):
+        if len(path) == len(nums):
+            result.append(path[:])
+            return
+
+        for i in range(len(nums)):
+            if used[i]:
+                continue
+
+            used[i] = True
+            path.append(nums[i])
+            backtrack(path, used)
+            path.pop()
+            used[i] = False
+
+    backtrack([], [False] * len(nums))
+    return result
+```
+
+---
+
+# 77. Bit Manipulation
+
+## Basic Operators
+
+| Operator | Meaning |
+|----------|---------|
+| `&` | AND |
+| `|` | OR |
+| `^` | XOR |
+| `~` | NOT |
+| `<<` | Left shift |
+| `>>` | Right shift |
+
+---
+
+# 78. Important Bit Tricks
+
+## Check Even/Odd
+```python
+n & 1
+```
+
+## Multiply by 2
+```python
+n << 1
+```
+
+## Divide by 2
+```python
+n >> 1
+```
+
+## Check Power of Two
+```python
+n > 0 and (n & (n - 1)) == 0
+```
+
+## Count Set Bits
+```python
+count = 0
+while n:
+    n &= n - 1
+    count += 1
+```
+
+## XOR Properties
+```text
+a ^ a = 0
+a ^ 0 = a
+```
+
+Useful for finding single non-repeating number.
+
+---
+
+# 79. Trie
+
+## What is Trie?
+Tree-like structure used for storing strings.
+
+## Uses
+- Autocomplete
+- Spell checker
+- Prefix search
+- IP routing
+
+## Complexity
+- Insert/Search: `O(L)` where L is word length
+- Space: depends on alphabet and shared prefixes
+
+---
+
+# 80. Segment Tree
+
+## What is Segment Tree?
+Used for range query and updates.
+
+## Common Operations
+- Range sum
+- Range minimum/maximum
+- Point update
+
+## Complexity
+- Build: `O(n)`
+- Query: `O(log n)`
+- Update: `O(log n)`
+
+---
+
+# 81. Fenwick Tree / Binary Indexed Tree
+
+## Use
+Efficient prefix sum queries and point updates.
+
+## Complexity
+- Update: `O(log n)`
+- Prefix sum: `O(log n)`
+
+---
+
+# 82. LRU Cache
+
+## Idea
+Use:
+- Hash map for `O(1)` lookup
+- Doubly linked list for `O(1)` removal
+
+## Operations
+- `get(key)`
+- `put(key, value)`
+
+Most recently used items stay near head.  
+Least recently used item is at tail.
+
+---
+
+# 83. Mathematical Algorithms
+
+## GCD
+```python
+def gcd(a, b):
+    while b:
+        a, b = b, a % b
+    return a
+```
+
+## LCM
+```python
+lcm = (a * b) // gcd(a, b)
+```
+
+## Sieve of Eratosthenes
+Find primes up to `n`.
+
+```python
+is_prime = [True] * (n + 1)
+is_prime[0] = is_prime[1] = False
+
+for i in range(2, int(n ** 0.5) + 1):
+    if is_prime[i]:
+        for j in range(i * i, n + 1, i):
+            is_prime[j] = False
+```
+
+## Modular Exponentiation
+```python
+def power(base, exp, mod):
+    result = 1
+
+    while exp > 0:
+        if exp % 2 == 1:
+            result = (result * base) % mod
+
+        base = (base * base) % mod
+        exp //= 2
+
+    return result
+```
+
+---
+
+# 84. Master Theorem
+
+Used to solve recurrences of form:
+```text
+T(n) = aT(n/b) + O(n^d)
+```
+
+Let:
+```text
+critical exponent = log_b(a)
+```
+
+## Cases
+1. If `d < log_b(a)`  
+   `T(n) = O(n^log_b(a))`
+
+2. If `d = log_b(a)`  
+   `T(n) = O(n^d log n)`
+
+3. If `d > log_b(a)`  
+   `T(n) = O(n^d)`
+
+---
+
+# 85. Common Problem Patterns
+
+## Two Pointers
+Use when:
+- Sorted array
+- Pair/triplet problems
+- Palindrome check
+- Move elements
+
+Examples:
+- Two Sum in sorted array
+- 3Sum
+- Container with most water
+
+---
+
+## Sliding Window
+Use when:
+- Subarray/substring
+- Fixed or variable window
+- Max/min/longest/shortest
+
+Examples:
+- Maximum sum subarray of size K
+- Longest substring without repeating characters
+- Minimum window substring
+
+---
+
+## Fast and Slow Pointers
+Use when:
+- Linked list cycle
+- Middle node
+- Happy number
+
+---
+
+## Merge Intervals
+Use when:
+- Overlapping intervals
+- Scheduling
+- Meeting rooms
+
+---
+
+## Binary Search on Answer
+Use when:
+- Minimum/maximum possible value
+- Feasibility check exists
+
+Examples:
+- Split array largest sum
+- Koko eating bananas
+- Aggressive cows
+
+---
+
+## Monotonic Stack
+Use when:
+- Next greater/smaller element
+- Histogram
+- Temperature problem
+
+---
+
+## Prefix Sum
+Use when:
+- Range sum queries
+- Subarray sum
+- Difference array updates
+
+---
+
+## Topological Sort
+Use when:
+- Dependencies
+- Course schedule
+- Build order
+
+---
+
+## Union-Find
+Use when:
+- Connected components
+- Cycle detection
+- Kruskal MST
+- Redundant connection
+
+---
+
+## Dynamic Programming Patterns
+
+### 1D DP
+- Fibonacci
+- Climbing stairs
+- House robber
+- Decode ways
+
+### 2D DP
+- LCS
+- Edit distance
+- Grid paths
+- Knapsack
+
+### Interval DP
+- Matrix chain multiplication
+- Burst balloons
+
+### Bitmask DP
+- Assignment problems
+- Traveling salesman
+
+---
+
+# 86. Common Data Structure Comparison
+
+| Structure | Access | Search | Insert | Delete |
+|-----------|--------|--------|--------|--------|
+| Array | `O(1)` | `O(n)` | `O(n)` | `O(n)` |
+| Linked List | `O(n)` | `O(n)` | `O(1)*` | `O(1)*` |
+| Stack | `O(1)` top | `O(n)` | `O(1)` | `O(1)` |
+| Queue | `O(1)` front | `O(n)` | `O(1)` | `O(1)` |
+| Hash Map | N/A | `O(1)` avg | `O(1)` avg | `O(1)` avg |
+| BST | `O(log n)` avg | `O(log n)` avg | `O(log n)` avg | `O(log n)` avg |
+| Balanced BST | `O(log n)` | `O(log n)` | `O(log n)` | `O(log n)` |
+| Heap | Peek `O(1)` | `O(n)` | `O(log n)` | `O(log n)` |
+
+\* if pointer to position is known
+
+---
+
+# 87. Common Algorithm Complexity Summary
+
+| Algorithm | Complexity |
+|-----------|------------|
+| Binary Search | `O(log n)` |
+| BFS/DFS | `O(V + E)` |
+| Dijkstra | `O((V + E) log V)` |
+| Bellman-Ford | `O(VE)` |
+| Floyd-Warshall | `O(V³)` |
+| Kruskal | `O(E log E)` |
+| Prim | `O(E log V)` |
+| Topological Sort | `O(V + E)` |
+| Heap Sort | `O(n log n)` |
+| Merge Sort | `O(n log n)` |
+| Quick Sort | `O(n log n)` average |
+| Counting Sort | `O(n + k)` |
+| KMP | `O(n + m)` |
+
+---
+
+# 88. Important Interview Questions by Topic
+
+## Arrays
+- Two Sum
+- Best Time to Buy and Sell Stock
+- Maximum Subarray
+- Product of Array Except Self
+- Merge Intervals
+- Trapping Rain Water
+
+## Strings
+- Valid Anagram
+- Longest Palindromic Substring
+- Longest Substring Without Repeating Characters
+- Group Anagrams
+- Minimum Window Substring
+
+## Linked List
+- Reverse Linked List
+- Detect Cycle
+- Merge Two Sorted Lists
+- Remove Nth Node From End
+- Clone List with Random Pointer
+
+## Stack/Queue
+- Valid Parentheses
+- Min Stack
+- Implement Queue using Stacks
+- Sliding Window Maximum
+- Next Greater Element
+
+## Trees
+- Maximum Depth
+- Invert Binary Tree
+- Level Order Traversal
+- Validate BST
+- Lowest Common Ancestor
+
+## Heaps
+- Top K Frequent Elements
+- Merge K Sorted Lists
+- Find Median from Data Stream
+- Kth Largest Element
+
+## Graphs
+- Number of Islands
+- Clone Graph
+- Course Schedule
+- Pacific Atlantic Water Flow
+- Word Ladder
+
+## DP
+- Climbing Stairs
+- Coin Change
+- Longest Increasing Subsequence
+- Longest Common Subsequence
+- 0/1 Knapsack
+- Edit Distance
+
+---
+
+# 89. Common Mistakes in DSA
+
+1. Not checking edge cases
+2. Forgetting base case in recursion
+3. Using wrong loop bounds
+4. Modifying list while iterating
+5. Not handling duplicate elements
+6. Using greedy when DP is needed
+7. Ignoring space complexity
+8. Choosing wrong data structure
+9. Not sorting before two-pointer approach
+10. Forgetting visited set in graph traversal
+
+---
+
+# 90. How to Approach a DSA Problem
+
+## Step-by-Step
+1. Understand the problem
+2. Identify input/output constraints
+3. Think of brute force
+4. Optimize using patterns
+5. Choose data structure
+6. Write pseudocode
+7. Implement
+8. Test edge cases
+9. Analyze complexity
+
+---
+
+# 91. Edge Cases to Always Consider
+
+- Empty input
+- Single element
+- All duplicates
+- Negative numbers
+- Large input
+- Sorted/reverse sorted array
+- Zero values
+- Cycle in graph/list
+- Disconnected graph
+- Invalid input
+
+---
+
+# 92. Quick Formula Sheet
+
+## Sum of first n numbers
+```text
+n(n + 1) / 2
+```
+
+## Sum of AP
+```text
+n/2 * (first + last)
+```
+
+## Number of subarrays
+```text
+n(n + 1) / 2
+```
+
+## Number of subsets
+```text
+2^n
+```
+
+## Number of permutations
+```text
+n!
+```
+
+## Number of combinations
+```text
+nCr = n! / (r! * (n-r)!)
+```
+
+## Height of binary tree with n nodes
+- Minimum: `floor(log2 n)`
+- Maximum: `n - 1`
+
+---
+
+# 93. Final One-Liners
+
+- Array gives fast index access.
+- Linked list gives fast insertion/deletion at known positions.
+- Stack is LIFO.
+- Queue is FIFO.
+- Hash map gives average `O(1)` lookup.
+- Binary search needs sorted data.
+- Merge sort is stable.
+- Quick sort is usually fast but not stable.
+- Heap gives quick min/max access.
+- BFS finds shortest path in unweighted graph.
+- Dijkstra fails with negative weights.
+- Bellman-Ford handles negative weights.
+- Floyd-Warshall gives all-pairs shortest path.
+- Topological sort works only on DAG.
+- DSU helps detect connected components.
+- DP stores repeated subproblem results.
+- Greedy makes local optimal choices.
+- Backtracking explores and reverts choices.
+- Trie is best for prefix-based search.
+- Segment tree supports range queries.
+
+---
+
+# 94. Complete DSA Revision Checklist
+
+## Basics
+- [ ] Time complexity
+- [ ] Space complexity
+- [ ] Big-O notation
+- [ ] Recursion
+
+## Data Structures
+- [ ] Array
+- [ ] String
+- [ ] Linked List
+- [ ] Stack
+- [ ] Queue
+- [ ] Deque
+- [ ] Hashing
+- [ ] Tree
+- [ ] BST
+- [ ] Heap
+- [ ] Graph
+- [ ] Trie
+- [ ] Segment Tree
+- [ ] Fenwick Tree
+- [ ] DSU
+
+## Algorithms
+- [ ] Linear search
+- [ ] Binary search
+- [ ] Sorting
+- [ ] BFS
+- [ ] DFS
+- [ ] Dijkstra
+- [ ] Bellman-Ford
+- [ ] Floyd-Warshall
+- [ ] Topological sort
+- [ ] Kruskal
+- [ ] Prim
+- [ ] DP
+- [ ] Greedy
+- [ ] Backtracking
+- [ ] Bit manipulation
+- [ ] Sieve
+- [ ] KMP
+
+## Problem Patterns
+- [ ] Two pointers
+- [ ] Sliding window
+- [ ] Prefix sum
+- [ ] Fast/slow pointers
+- [ ] Binary search on answer
+- [ ] Monotonic stack
+- [ ] Merge intervals
+- [ ] Top K elements
+- [ ] Union-Find
+- [ ] DP patterns
+
+---
