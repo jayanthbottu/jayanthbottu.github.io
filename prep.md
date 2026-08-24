@@ -3816,3 +3816,1340 @@ with open("file.txt", "r") as f:
 - [ ] Testing
 - [ ] Virtual environments
 - [ ] Standard libraries
+
+
+# Complete DBMS Revision Document
+# 3. DBMS Introduction
+
+## What is a Database?
+A **database** is an organized collection of structured data that can be easily accessed, managed, and updated.
+
+## What is DBMS?
+A **Database Management System (DBMS)** is software used to create, manage, and control databases.
+
+Examples:
+- MySQL
+- PostgreSQL
+- Oracle
+- SQL Server
+- MongoDB
+- SQLite
+
+---
+
+# 2. File System vs DBMS
+
+## Problems with File System
+- Data redundancy
+- Data inconsistency
+- Poor security
+- Difficulty in accessing data
+- Data isolation
+- Integrity problems
+- Atomicity issues
+- Concurrent access problems
+
+## Advantages of DBMS
+- Data independence
+- Reduced redundancy
+- Improved security
+- Data integrity
+- Concurrent access
+- Backup and recovery
+- Structured data management
+
+## Disadvantages of DBMS
+- High cost
+- Complexity
+- Large size
+- Performance overhead
+- Dependence on DBMS vendor
+
+---
+
+# 3. DBMS Users
+
+## Types of Users
+1. **End Users**
+   - Use applications to access data
+2. **Application Programmers**
+   - Write programs to interact with database
+3. **Database Administrator (DBA)**
+   - Manages database system
+4. **System Analysts/Designers**
+   - Design database structure
+
+## Responsibilities of DBA
+- Schema design
+- Performance tuning
+- Security management
+- Backup and recovery
+- User management
+- Monitoring and maintenance
+
+---
+
+# 4. Database Architecture
+
+## Centralized Architecture
+All data is stored and processed in one central system.
+
+## Client-Server Architecture
+- Client: Requests data
+- Server: Provides data and services
+
+## Two-Tier Architecture
+Client directly communicates with database server.
+
+## Three-Tier Architecture
+1. **Presentation Layer**
+   - User interface
+2. **Application Layer**
+   - Business logic
+3. **Database Layer**
+   - Data storage
+
+## Advantages of 3-Tier Architecture
+- Better security
+- Scalability
+- Maintainability
+- Data independence
+
+---
+
+# 5. Data Independence
+
+## Physical Data Independence
+Changes in physical storage do not affect logical schema.
+
+Example:
+- Changing indexing strategy
+- Changing file organization
+
+## Logical Data Independence
+Changes in logical schema do not affect external views or applications.
+
+Example:
+- Adding new attributes
+- Splitting tables
+
+---
+
+# 6. Data Models
+
+## What is a Data Model?
+A data model defines how data is structured, stored, and manipulated.
+
+## Types of Data Models
+1. **Hierarchical Model**
+   - Tree-like structure
+2. **Network Model**
+   - Graph-like structure
+3. **Relational Model**
+   - Tables with rows and columns
+4. **Entity-Relationship Model**
+   - Conceptual model using entities and relationships
+5. **Object-Oriented Model**
+   - Data stored as objects
+6. **Document Model**
+   - JSON-like documents
+7. **Key-Value Model**
+   - Simple key-value pairs
+8. **Graph Model**
+   - Nodes and edges
+
+---
+
+# 7. Relational Model
+
+## Core Concepts
+- **Relation**: Table
+- **Tuple**: Row
+- **Attribute**: Column
+- **Domain**: Set of allowed values
+- **Schema**: Structure of table
+- **Instance**: Current data in table
+
+## Relation Properties
+- Each table has a unique name
+- Each cell contains atomic value
+- Each row is unique
+- Row order is not important
+- Column order is not important
+
+## Degree
+Number of attributes in a table.
+
+## Cardinality
+Number of tuples in a table.
+
+---
+
+# 8. Keys in DBMS
+
+## Primary Key
+Uniquely identifies each row.
+
+- Cannot be NULL
+- Must be unique
+
+## Candidate Key
+Any attribute or set of attributes that can uniquely identify a row.
+
+## Alternate Key
+Candidate keys that are not chosen as primary key.
+
+## Composite Key
+Primary key made of multiple attributes.
+
+## Foreign Key
+References primary key of another table.
+
+Used for:
+- Referential integrity
+- Relationship between tables
+
+## Super Key
+Set of attributes that uniquely identifies a tuple.
+
+## Surrogate Key
+System-generated unique key, often auto-increment.
+
+---
+
+# 9. Integrity Constraints
+
+## Domain Constraint
+Ensures values are valid for the data type.
+
+## Entity Integrity
+Primary key cannot be NULL.
+
+## Referential Integrity
+Foreign key must match an existing primary key or be NULL.
+
+## Semantic Integrity
+Business rules enforced by application or constraints.
+
+---
+
+# 10. ER Model
+
+## What is ER Model?
+Entity-Relationship model is a conceptual data model used in database design.
+
+## Entity
+A real-world object.
+
+Example:
+- Student
+- Course
+- Employee
+
+## Entity Types
+1. **Strong Entity**
+   - Has its own primary key
+2. **Weak Entity**
+   - Depends on another entity
+   - Identified using foreign key
+
+## Attributes
+Properties of an entity.
+
+### Types of Attributes
+- Simple
+- Composite
+- Single-valued
+- Multi-valued
+- Derived
+- Key attribute
+
+Example:
+- Student: `RollNo`, `Name`, `DOB`, `Phone`
+
+## Relationship
+Association between entities.
+
+Example:
+- Student **enrolls in** Course
+
+## Relationship Types
+1. **One-to-One**
+2. **One-to-Many**
+3. **Many-to-Many**
+
+## Mapping Cardinality
+- 1:1
+- 1:N
+- N:1
+- M:N
+
+## Participation
+1. **Total Participation**
+   - Every entity must participate
+2. **Partial Participation**
+   - Some entities participate
+
+## Extended ER Concepts
+- Generalization
+- Specialization
+- Aggregation
+- Inheritance
+
+---
+
+# 11. ER to Relational Mapping
+
+## Strong Entity to Table
+Each strong entity becomes a table.
+
+## Weak Entity to Table
+Weak entity becomes a table with foreign key of owner entity.
+
+## One-to-Many Relationship
+Place foreign key on the “many” side.
+
+## Many-to-Many Relationship
+Create a separate relation/table with foreign keys of both entities.
+
+## Multi-valued Attribute
+Create separate table.
+
+## Derived Attribute
+Usually not stored; calculated when needed.
+
+---
+
+# 12. Relational Algebra
+
+## Basic Operations
+1. **Select (σ)**
+   - Selects rows based on condition
+2. **Project (π)**
+   - Selects columns
+3. **Union (∪)**
+4. **Intersection (∩)**
+5. **Set Difference (−)**
+6. **Cartesian Product (×)**
+7. **Rename (ρ)**
+
+## Join Operations
+### Cross Join
+Cartesian product of two tables.
+
+### Inner Join
+Returns matching rows.
+
+### Natural Join
+Joins based on common attributes.
+
+### Left Outer Join
+Returns all rows from left table and matched rows from right table.
+
+### Right Outer Join
+Returns all rows from right table and matched rows from left table.
+
+### Full Outer Join
+Returns all rows when there is match in either table.
+
+## Division
+Used for queries like “find all students who have taken all courses”.
+
+---
+
+# 13. SQL Overview
+
+## What is SQL?
+SQL stands for **Structured Query Language**.
+
+It is used to communicate with relational databases.
+
+## SQL Commands Categories
+
+| Category | Commands |
+|----------|----------|
+| DDL | CREATE, ALTER, DROP, TRUNCATE |
+| DML | INSERT, UPDATE, DELETE |
+| DQL | SELECT |
+| DCL | GRANT, REVOKE |
+| TCL | COMMIT, ROLLBACK, SAVEPOINT |
+
+---
+
+# 14. DDL Commands
+
+## CREATE TABLE
+```sql
+CREATE TABLE Student (
+    roll_no INT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    age INT,
+    dept_id INT
+);
+```
+
+## ALTER TABLE
+```sql
+ALTER TABLE Student
+ADD email VARCHAR(100);
+
+ALTER TABLE Student
+MODIFY COLUMN name VARCHAR(100);
+
+ALTER TABLE Student
+DROP COLUMN email;
+```
+
+## DROP TABLE
+```sql
+DROP TABLE Student;
+```
+
+## TRUNCATE TABLE
+```sql
+TRUNCATE TABLE Student;
+```
+
+---
+
+# 15. DML Commands
+
+## INSERT
+```sql
+INSERT INTO Student (roll_no, name, age, dept_id)
+VALUES (1, 'Amit', 21, 101);
+```
+
+## UPDATE
+```sql
+UPDATE Student
+SET age = 22
+WHERE roll_no = 1;
+```
+
+## DELETE
+```sql
+DELETE FROM Student
+WHERE roll_no = 1;
+```
+
+---
+
+# 16. DELETE vs TRUNCATE vs DROP
+
+| Command | Effect |
+|---------|--------|
+| DELETE | Deletes rows, can use WHERE, can be rolled back |
+| TRUNCATE | Removes all rows, faster, usually cannot use WHERE |
+| DROP | Removes table structure and data |
+
+---
+
+# 17. SQL Constraints
+
+## Common Constraints
+- `PRIMARY KEY`
+- `FOREIGN KEY`
+- `UNIQUE`
+- `NOT NULL`
+- `CHECK`
+- `DEFAULT`
+
+## Example
+```sql
+CREATE TABLE Employee (
+    emp_id INT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    salary DECIMAL(10,2) CHECK (salary > 0),
+    dept_id INT,
+    FOREIGN KEY (dept_id) REFERENCES Department(dept_id)
+);
+```
+
+---
+
+# 18. SELECT Query
+
+## Basic Query
+```sql
+SELECT * FROM Student;
+```
+
+## Selected Columns
+```sql
+SELECT name, age FROM Student;
+```
+
+## WHERE Clause
+```sql
+SELECT * FROM Student
+WHERE age > 20;
+```
+
+## Operators
+```sql
+=, <>, !=, >, <, >=, <=
+AND, OR, NOT
+IN, BETWEEN, LIKE, IS NULL
+```
+
+## LIKE Examples
+```sql
+WHERE name LIKE 'A%';
+WHERE name LIKE '%a';
+WHERE name LIKE '_a%';
+```
+
+## Sorting
+```sql
+SELECT * FROM Student
+ORDER BY age DESC;
+```
+
+## Distinct
+```sql
+SELECT DISTINCT dept_id FROM Student;
+```
+
+---
+
+# 19. Aggregate Functions
+
+```sql
+COUNT()
+SUM()
+AVG()
+MIN()
+MAX()
+```
+
+Example:
+```sql
+SELECT COUNT(*) FROM Student;
+SELECT AVG(age) FROM Student;
+```
+
+---
+
+# 20. GROUP BY and HAVING
+
+## GROUP BY
+```sql
+SELECT dept_id, COUNT(*)
+FROM Student
+GROUP BY dept_id;
+```
+
+## HAVING
+Used to filter groups.
+
+```sql
+SELECT dept_id, COUNT(*)
+FROM Student
+GROUP BY dept_id
+HAVING COUNT(*) > 5;
+```
+
+## WHERE vs HAVING
+
+| WHERE | HAVING |
+|-------|--------|
+| Filters rows | Filters groups |
+| Used before grouping | Used after grouping |
+
+---
+
+# 21. Joins in SQL
+
+## Inner Join
+```sql
+SELECT Student.name, Department.dept_name
+FROM Student
+INNER JOIN Department ON Student.dept_id = Department.dept_id;
+```
+
+## Left Join
+```sql
+SELECT *
+FROM Student
+LEFT JOIN Department ON Student.dept_id = Department.dept_id;
+```
+
+## Right Join
+```sql
+SELECT *
+FROM Student
+RIGHT JOIN Department ON Student.dept_id = Department.dept_id;
+```
+
+## Full Outer Join
+```sql
+SELECT *
+FROM Student
+FULL OUTER JOIN Department ON Student.dept_id = Department.dept_id;
+```
+
+## Cross Join
+```sql
+SELECT *
+FROM Student
+CROSS JOIN Department;
+```
+
+## Self Join
+```sql
+SELECT e1.name, e2.manager_name
+FROM Employee e1
+JOIN Employee e2 ON e1.manager_id = e2.emp_id;
+```
+
+---
+
+# 22. Subqueries
+
+## Simple Subquery
+```sql
+SELECT name
+FROM Student
+WHERE dept_id = (
+    SELECT dept_id
+    FROM Department
+    WHERE dept_name = 'CSE'
+);
+```
+
+## Correlated Subquery
+Depends on outer query.
+
+```sql
+SELECT name
+FROM Student s
+WHERE age > (
+    SELECT AVG(age)
+    FROM Student
+    WHERE dept_id = s.dept_id
+);
+```
+
+## EXISTS
+```sql
+SELECT name
+FROM Student s
+WHERE EXISTS (
+    SELECT 1
+    FROM Enrollment e
+    WHERE e.roll_no = s.roll_no
+);
+```
+
+---
+
+# 23. Set Operations
+
+```sql
+SELECT city FROM Student
+UNION
+SELECT city FROM Employee;
+```
+
+## Set Operators
+- `UNION`
+- `UNION ALL`
+- `INTERSECT`
+- `EXCEPT` / `MINUS`
+
+---
+
+# 24. Views
+
+## What is a View?
+A virtual table based on a query.
+
+## Create View
+```sql
+CREATE VIEW StudentView AS
+SELECT roll_no, name
+FROM Student;
+```
+
+## Use View
+```sql
+SELECT * FROM StudentView;
+```
+
+## Advantages
+- Security
+- Simplicity
+- Logical abstraction
+
+---
+
+# 25. Indexes
+
+## What is an Index?
+A database object used to speed up data retrieval.
+
+## Create Index
+```sql
+CREATE INDEX idx_student_name
+ON Student(name);
+```
+
+## Drop Index
+```sql
+DROP INDEX idx_student_name;
+```
+
+## Advantages
+- Faster searching
+- Improved query performance
+
+## Disadvantages
+- Extra storage
+- Slower insert/update/delete
+
+---
+
+# 26. Types of Indexes
+
+## Primary Index
+Created automatically on primary key in many databases.
+
+## Secondary Index
+Created on non-primary key columns.
+
+## Clustered Index
+Determines physical order of rows.
+
+## Non-Clustered Index
+Stores index separately from data.
+
+## Dense Index
+Index entry for every search key value.
+
+## Sparse Index
+Index entry for only some values.
+
+## Composite Index
+Index on multiple columns.
+
+---
+
+# 27. Transactions
+
+## What is a Transaction?
+A logical unit of work consisting of one or more database operations.
+
+## Example
+Transfer money from one account to another.
+
+```sql
+BEGIN TRANSACTION;
+
+UPDATE Account SET balance = balance - 100 WHERE acc_id = 1;
+UPDATE Account SET balance = balance + 100 WHERE acc_id = 2;
+
+COMMIT;
+```
+
+---
+
+# 28. ACID Properties
+
+## Atomicity
+All operations complete successfully or none.
+
+## Consistency
+Database moves from one valid state to another.
+
+## Isolation
+Transactions do not interfere with each other.
+
+## Durability
+Committed changes are permanent.
+
+---
+
+# 29. Transaction States
+
+1. Active
+2. Partially committed
+3. Committed
+4. Failed
+5. Aborted
+6. Terminated
+
+---
+
+# 30. Concurrency Control
+
+## Why Needed?
+Multiple users may access database simultaneously.
+
+## Problems Without Concurrency Control
+- Dirty read
+- Lost update
+- Non-repeatable read
+- Phantom read
+
+---
+
+# 31. Schedule and Serializability
+
+## Schedule
+Sequence of operations from one or more transactions.
+
+## Types of Schedules
+1. Serial schedule
+2. Concurrent schedule
+
+## Conflict Serializability
+A schedule is conflict serializable if it can be transformed into a serial schedule by swapping non-conflicting operations.
+
+## View Serializability
+Based on read/write behavior of transactions.
+
+## Precedence Graph
+Used to detect cycles.
+- If no cycle: serializable
+- If cycle exists: not conflict serializable
+
+---
+
+# 32. Concurrency Control Techniques
+
+## Lock-Based Protocol
+Uses locks on data items.
+
+### Lock Types
+- Shared lock: read
+- Exclusive lock: write
+
+## Two-Phase Locking (2PL)
+1. Growing phase: acquire locks
+2. Shrinking phase: release locks
+
+## Strict Two-Phase Locking
+Holds all exclusive locks until commit.
+
+## Timestamp Ordering
+Each transaction gets a timestamp.
+
+## Deadlock
+Two or more transactions wait indefinitely for each other.
+
+## Deadlock Handling
+- Detection
+- Prevention
+- Timeout
+- Rollback
+
+---
+
+# 33. Isolation Levels in SQL
+
+| Isolation Level | Dirty Read | Non-Repeatable Read | Phantom Read |
+|----------------|------------|---------------------|--------------|
+| READ UNCOMMITTED | Possible | Possible | Possible |
+| READ COMMITTED | Not possible | Possible | Possible |
+| REPEATABLE READ | Not possible | Not possible | Possible |
+| SERIALIZABLE | Not possible | Not possible | Not possible |
+
+---
+
+# 34. Normalization
+
+## What is Normalization?
+Process of organizing data to reduce redundancy and improve integrity.
+
+## Why Normalization?
+- Remove data redundancy
+- Avoid insertion, update, deletion anomalies
+- Improve data integrity
+
+---
+
+# 35. Functional Dependency
+
+## Definition
+If `A -> B`, then value of A determines value of B.
+
+Example:
+```text
+RollNo -> Name
+DeptID -> DeptName
+```
+
+## Armstrong's Axioms
+1. Reflexivity
+2. Augmentation
+3. Transitivity
+
+## Closure
+Set of attributes determined by a given set of attributes.
+
+Example:
+If `A -> B` and `B -> C`, then `A -> C`.
+
+---
+
+# 36. Normal Forms
+
+## 1NF
+- Attributes contain atomic values
+- No repeating groups
+- Each column contains single value
+
+## 2NF
+- Must be in 1NF
+- No partial dependency
+
+## 3NF
+- Must be in 2NF
+- No transitive dependency
+
+## BCNF
+- For every dependency `X -> Y`, X must be a super key
+
+## 4NF
+- Must be in BCNF
+- No multi-valued dependency
+
+## 5NF
+- Deals with join dependency
+- Also called Project-Join Normal Form
+
+---
+
+# 37. Decomposition
+
+## Lossless Join Decomposition
+No spurious tuples after joining decomposed tables.
+
+## Dependency Preservation
+Functional dependencies should be preserved.
+
+## Ideal Decomposition
+- Lossless join
+- Dependency preserving
+- Reduces redundancy
+
+---
+
+# 38. Denormalization
+
+## What is Denormalization?
+Adding redundancy intentionally to improve performance.
+
+## When Used?
+- Read-heavy systems
+- Data warehousing
+- Complex joins are expensive
+
+## Risks
+- Data inconsistency
+- Update anomalies
+
+---
+
+# 39. Query Processing
+
+## Steps
+1. Parsing
+2. Binding
+3. Optimization
+4. Execution
+
+## Query Optimizer
+Chooses best execution plan.
+
+## Types of Optimization
+- Rule-based
+- Cost-based
+
+---
+
+# 40. Join Algorithms
+
+## Nested Loop Join
+Simple but slow for large tables.
+
+## Hash Join
+Good for equality joins.
+
+## Sort-Merge Join
+Sort both inputs and merge.
+
+---
+
+# 41. Database Security
+
+## Security Measures
+- Authentication
+- Authorization
+- Encryption
+- Auditing
+- Backup and recovery
+- Access control
+
+## SQL Commands
+```sql
+GRANT SELECT, INSERT ON Student TO user1;
+REVOKE INSERT ON Student FROM user1;
+```
+
+## Roles
+```sql
+CREATE ROLE manager;
+GRANT SELECT ON Employee TO manager;
+GRANT manager TO user1;
+```
+
+---
+
+# 42. Backup and Recovery
+
+## Why Backup?
+To protect against data loss.
+
+## Types of Backup
+1. Full backup
+2. Incremental backup
+3. Differential backup
+
+## Recovery Techniques
+- Log-based recovery
+- Checkpoint recovery
+- Shadow paging
+
+---
+
+# 43. Stored Procedures
+
+## What is a Stored Procedure?
+A set of SQL statements stored in the database.
+
+## Example
+```sql
+CREATE PROCEDURE GetStudents()
+BEGIN
+    SELECT * FROM Student;
+END;
+```
+
+## Advantages
+- Reusability
+- Security
+- Performance
+- Reduced network traffic
+
+---
+
+# 44. Functions
+
+## User-Defined Function
+Returns a value.
+
+Example:
+```sql
+CREATE FUNCTION get_total(a INT, b INT)
+RETURNS INT
+BEGIN
+    RETURN a + b;
+END;
+```
+
+---
+
+# 45. Triggers
+
+## What is a Trigger?
+A database object automatically executed when an event occurs.
+
+## Example
+```sql
+CREATE TRIGGER before_insert_student
+BEFORE INSERT ON Student
+FOR EACH ROW
+BEGIN
+    SET NEW.created_at = NOW();
+END;
+```
+
+## Types
+- BEFORE INSERT
+- AFTER INSERT
+- BEFORE UPDATE
+- AFTER UPDATE
+- BEFORE DELETE
+- AFTER DELETE
+
+---
+
+# 46. Cursors
+
+## What is a Cursor?
+Used to process rows one at a time.
+
+## Cursor Steps
+1. Declare
+2. Open
+3. Fetch
+4. Close
+
+---
+
+# 47. NoSQL Databases
+
+## What is NoSQL?
+NoSQL databases are non-relational or semi-relational databases.
+
+## Types
+1. Key-Value
+2. Document
+3. Column-family
+4. Graph
+
+## Examples
+- MongoDB
+- Redis
+- Cassandra
+- Neo4j
+
+## When to Use NoSQL?
+- Flexible schema
+- Large-scale distributed systems
+- High write throughput
+- Semi-structured data
+
+---
+
+# 48. CAP Theorem
+
+In distributed systems, you can have at most two of:
+
+1. **Consistency**
+2. **Availability**
+3. **Partition Tolerance**
+
+---
+
+# 49. OLTP vs OLAP
+
+| Feature | OLTP | OLAP |
+|---------|------|------|
+| Purpose | Transactions | Analysis |
+| Data | Current | Historical |
+| Schema | Normalized | Denormalized |
+| Operations | Insert/Update/Delete | Read-heavy |
+| Users | Operational users | Analysts |
+
+---
+
+# 50. Data Warehousing
+
+## What is Data Warehouse?
+A large repository of historical data for analysis.
+
+## Components
+- ETL
+- Data warehouse
+- Data marts
+- OLAP tools
+
+## ETL
+Extract, Transform, Load.
+
+## Star Schema
+- Fact table in center
+- Dimension tables around it
+
+## Snowflake Schema
+- Normalized dimension tables
+
+---
+
+# 51. Database Design Process
+
+## Steps
+1. Requirement analysis
+2. Conceptual design
+3. Logical design
+4. Physical design
+5. Implementation
+6. Testing
+7. Maintenance
+
+---
+
+# 52. Important SQL Examples
+
+## Find Second Highest Salary
+```sql
+SELECT MAX(salary)
+FROM Employee
+WHERE salary < (SELECT MAX(salary) FROM Employee);
+```
+
+## Find Duplicate Records
+```sql
+SELECT name, COUNT(*)
+FROM Employee
+GROUP BY name
+HAVING COUNT(*) > 1;
+```
+
+## Find Employees Without Department
+```sql
+SELECT *
+FROM Employee e
+LEFT JOIN Department d ON e.dept_id = d.dept_id
+WHERE d.dept_id IS NULL;
+```
+
+## Find Top 5 Salaries
+```sql
+SELECT *
+FROM Employee
+ORDER BY salary DESC
+LIMIT 5;
+```
+
+---
+
+# 53. Important Interview Questions
+
+## Q1. What is DBMS?
+Software that manages databases.
+
+## Q2. What is RDBMS?
+Relational Database Management System stores data in tables.
+
+## Q3. Difference between DBMS and RDBMS?
+- DBMS may not support relationships
+- RDBMS supports relational model and keys
+
+## Q4. What is normalization?
+Process to reduce redundancy and improve integrity.
+
+## Q5. What is denormalization?
+Adding redundancy for performance.
+
+## Q6. What is primary key?
+Unique identifier for rows.
+
+## Q7. What is foreign key?
+Key that references primary key of another table.
+
+## Q8. What is ACID?
+Atomicity, Consistency, Isolation, Durability.
+
+## Q9. What is join?
+Combines rows from multiple tables.
+
+## Q10. What is index?
+Improves query performance.
+
+## Q11. What is deadlock?
+Transactions waiting forever for each other's resources.
+
+## Q12. What is a view?
+Virtual table based on query.
+
+## Q13. What is a trigger?
+Automatically executed code on database events.
+
+## Q14. What is SQL injection?
+Security vulnerability where malicious SQL is executed.
+
+## Q15. How to prevent SQL injection?
+Use parameterized queries/prepared statements.
+
+---
+
+# 54. Quick One-Liners
+
+- DBMS manages databases.
+- RDBMS stores data in tables.
+- Primary key uniquely identifies rows.
+- Foreign key creates relationships.
+- Normalization reduces redundancy.
+- ACID ensures transaction reliability.
+- Index improves search speed.
+- View is a virtual table.
+- Trigger executes automatically.
+- Stored procedure is reusable SQL code.
+- Transaction is a logical unit of work.
+- Concurrency control handles simultaneous access.
+- Backup protects against data loss.
+- NoSQL is non-relational.
+- OLTP is transactional.
+- OLAP is analytical.
+
+---
+
+# 55. Final Revision Checklist
+
+## Basic Concepts
+- [ ] DBMS introduction
+- [ ] File system vs DBMS
+- [ ] Data models
+- [ ] Database users
+- [ ] DBMS architecture
+- [ ] Data independence
+
+## ER and Relational Model
+- [ ] Entities
+- [ ] Attributes
+- [ ] Relationships
+- [ ] Weak entity
+- [ ] ER to relational mapping
+- [ ] Keys
+- [ ] Integrity constraints
+
+## SQL
+- [ ] DDL
+- [ ] DML
+- [ ] DCL
+- [ ] TCL
+- [ ] SELECT
+- [ ] WHERE
+- [ ] GROUP BY
+- [ ] HAVING
+- [ ] Joins
+- [ ] Subqueries
+- [ ] Views
+- [ ] Indexes
+
+## Normalization
+- [ ] Functional dependency
+- [ ] 1NF
+- [ ] 2NF
+- [ ] 3NF
+- [ ] BCNF
+- [ ] 4NF
+- [ ] 5NF
+- [ ] Lossless decomposition
+
+## Transactions
+- [ ] ACID
+- [ ] Schedules
+- [ ] Serializability
+- [ ] Locking
+- [ ] 2PL
+- [ ] Deadlock
+- [ ] Isolation levels
+
+## Advanced Topics
+- [ ] Indexing
+- [ ] Query optimization
+- [ ] Stored procedures
+- [ ] Triggers
+- [ ] Functions
+- [ ] Security
+- [ ] Backup and recovery
+- [ ] NoSQL
+- [ ] Data warehouse
+
+---
+
